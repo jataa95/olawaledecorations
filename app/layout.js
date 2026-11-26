@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import Reveal from "@/components/Reveal";
 import "./globals.css";
+import OjdznCredit from "../components/OjdznCredit";
 
 const cardo = Cardo({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-cardo" });
 const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost" });
@@ -34,6 +35,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <OjdznCredit from="olawaledecorations" />
         <Reveal />
       </body>
     </html>
