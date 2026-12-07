@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
-// Lenis smooth scrolling plus the scroll-reveal observer (.rv and .rise get .in).
+// Lenis smooth scrolling plus the scroll-reveal observer (.rv gets .in).
 export default function SmoothScroll() {
   const pathname = usePathname();
 
@@ -37,7 +37,7 @@ export default function SmoothScroll() {
         }),
       { rootMargin: "0px 0px -8% 0px" }
     );
-    const scan = () => document.querySelectorAll(".rv:not(.in), .rise:not(.in)").forEach((el) => io.observe(el));
+    const scan = () => document.querySelectorAll(".rv:not(.in)").forEach((el) => io.observe(el));
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });

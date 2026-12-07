@@ -11,12 +11,12 @@ All content (business details, services, projects, photos, FAQ) lives in `data/s
 
 ## Pages
 
-- `/` landing page: scroll-driven hero, intro, services carousel, work stack, principles slider, gallery teaser, FAQ, project strip
-- `/work` all video projects, filterable (`?c=ceilings`, `living`, `stairs`, `joinery`, `exteriors`, `commercial`, `onsite`), grid or list view
-- `/work/[slug]` one page per project: reel, brief, scope, related projects
-- `/services` the six services, the process and the full FAQ
+- `/` landing page: video hero, pinned statement, about and counters, latest projects, services list, growing showreel, process panels, principles, site reels, FAQ, call to action
+- `/work` all video projects, filterable (`?c=ceilings`, `living`, `stairs`, `joinery`, `exteriors`, `commercial`, `onsite`)
+- `/work/[slug]` one page per project: full clip, specs, overview, related projects
+- `/services` the six services, what each includes, the process and the FAQ
 - `/gallery` every photo and reel in one wall, with a lightbox
-- `/about`, `/contact` (brief form → WhatsApp)
+- `/about`, `/contact` (say hello / get a quote → WhatsApp)
 
 `/works` redirects to `/work`.
 
@@ -24,7 +24,8 @@ All content (business details, services, projects, photos, FAQ) lives in `data/s
 
 - `app/` pages, `components/` shared UI, `components/home/` landing page sections
 - `components/useProgress.js` gives scroll progress (0–1) for sticky and pass-through sections
-- `.rv` (fade up) and `.rise` (clipped headline) animate in when they enter the screen, see `components/SmoothScroll.js`
+- `.rv` elements fade up when they enter the screen, see `components/SmoothScroll.js`
+- Fonts: Archivo (headings and text) and DM Sans (labels and buttons); colours are in `app/globals.css`
 
 ## Project videos
 

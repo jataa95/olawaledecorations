@@ -3,94 +3,90 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Asterisk, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import LoopVideo from "./LoopVideo";
 import { nav, site } from "@/data/site";
 
-// Wordmark on the left (inverts over light/dark sections), and on the right a
-// "start a project" button and a menu button that opens a floating link card.
+// Fixed bar. On the home page it sits on the hero video in white, then turns
+// solid once the hero has scrolled away. Phones get a square menu button.
 export default function Header() {
   const pathname = usePathname();
+  const home = pathname === "/";
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
   }
+
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 90);
     const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
-  return (
-    <>
-      <Link href="/" aria-label="Olawale Decorations, home" className="fixed left-5 top-5 z-50 text-white mix-blend-difference sm:left-8 sm:top-7">
-        <Logo mono />
-      </Link>
+  const clear = home && !scrolled && !open;
 
-      <div className="fixed right-4 top-4 z-50 flex items-center gap-2 sm:right-6 sm:top-5">
-        <Link
-          href="/contact"
-          aria-label="Start a project"
-          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white ring-1 ring-white/15 transition-transform duration-500 hover:rotate-90"
-        >
-          <Asterisk size={20} strokeWidth={2.5} />
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${clear ? "border-white/15 bg-transparent text-white" : "border-line bg-paper/95 text-ink backdrop-blur"}`}>
+      <div className="wrap flex h-[68px] items-center justify-between">
+        <Link href="/" aria-label={`${site.shortName}, home`}>
+          <Logo mono={clear} />
         </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+          {nav.map((l) => {
+            const active = l.href === "/" ? home : pathname.startsWith(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative text-[15px] font-semibold transition-colors ${clear ? "text-white/85 hover:text-white" : active ? "text-ink" : "text-umber hover:text-ink"}`}
+              >
+                {l.label}
+                {active && <span className="absolute -bottom-1.5 left-0 h-[2px] w-full bg-accent" />}
+              </Link>
+            );
+          })}
+        </nav>
+
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-controls="menu-card"
+          aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#a9adb2]/70 text-ink backdrop-blur-md transition-colors hover:bg-white"
+          className={`flex h-11 w-11 items-center justify-center md:hidden ${clear ? "bg-white text-ink" : "bg-ink text-paper"}`}
         >
-          {open ? (
-            <X size={18} />
-          ) : (
-            <span className="flex w-4 flex-col items-end gap-[5px]" aria-hidden="true">
-              <span className="h-[1.5px] w-4 bg-current" />
-              <span className="h-[1.5px] w-2.5 bg-current" />
-            </span>
-          )}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* click-away layer */}
-      <div onClick={() => setOpen(false)} className={`fixed inset-0 z-40 ${open ? "" : "pointer-events-none"}`} aria-hidden="true" />
-
-      <nav
-        id="menu-card"
-        aria-label="Main"
-        className={`fixed right-4 top-[4.75rem] z-50 w-[min(22rem,calc(100vw-2rem))] origin-top-right rounded-[22px] bg-[#d9dcdf]/85 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-500 sm:right-6 sm:top-[5.25rem] ${
-          open ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"
-        }`}
-      >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-ink">
-          <LoopVideo id="od-45" />
-        </div>
-        <ul className="px-3 pb-2 pt-4">
-          {nav.map((l, i) => {
-            const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
-            return (
-              <li key={l.href} style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }} className={`transition-all duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
-                <Link href={l.href} className="group flex items-center justify-between py-0.5 text-[2rem] font-medium leading-[1.2] tracking-[-0.03em] text-ink">
-                  <span className={active ? "" : "transition-opacity group-hover:opacity-60"}>
-                    {l.label}
-                    {active && <span className="ml-2 inline-block h-2 w-2 -translate-y-1 rounded-full bg-brand-red" />}
-                  </span>
-                  <ArrowUpRight size={16} className="opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+      {open && (
+        <div id="mobile-menu" className="fade-in h-[calc(100svh-68px)] overflow-y-auto bg-paper px-5 pb-8 pt-6 md:hidden">
+          <ul>
+            {nav.map((l, i) => (
+              <li key={l.href} className="border-b border-line">
+                <Link href={l.href} className="flex items-baseline justify-between py-4 text-[2rem] font-bold uppercase tracking-[-0.01em]">
+                  {l.label}
+                  <span className="font-label text-[13px] font-semibold text-sand">({String(i + 1).padStart(2, "0")})</span>
                 </Link>
               </li>
-            );
-          })}
-        </ul>
-        <div className="mx-3 flex justify-between border-t border-ink/10 py-3 text-[13px] text-ink/55">
-          <a href={site.phoneHref} className="hover:text-ink">{site.phone}</a>
-          <span>Abeokuta, Ogun State</span>
+            ))}
+          </ul>
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="btn mt-8 w-full justify-center">
+            WhatsApp us <ArrowRight size={15} />
+          </a>
+          <a href={site.phoneHref} className="mt-4 block text-center text-[15px] font-semibold text-umber">{site.phone}</a>
         </div>
-      </nav>
-    </>
+      )}
+    </header>
   );
 }

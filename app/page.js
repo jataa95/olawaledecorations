@@ -1,33 +1,35 @@
 import Hero from "@/components/home/Hero";
-import Intro from "@/components/home/Intro";
-import ServicesScroll from "@/components/home/ServicesScroll";
-import WorkStack from "@/components/home/WorkStack";
+import Belief from "@/components/home/Belief";
+import AboutBlock from "@/components/home/AboutBlock";
+import LatestProjects from "@/components/home/LatestProjects";
+import ServiceList from "@/components/home/ServiceList";
+import Showreel from "@/components/home/Showreel";
 import Principles from "@/components/home/Principles";
-import GalleryTeaser from "@/components/home/GalleryTeaser";
-import FaqList from "@/components/home/FaqList";
-import ProjectStrip from "@/components/home/ProjectStrip";
-import { faqs } from "@/data/site";
+import SiteReels from "@/components/home/SiteReels";
+import HomeCta from "@/components/home/HomeCta";
+import ProcessPanels from "@/components/ProcessPanels";
+import Faq from "@/components/Faq";
+import { SectionHead } from "@/components/ui";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Intro />
-      <ServicesScroll />
-      <WorkStack />
-      <Principles />
-      <GalleryTeaser />
-      <section className="bg-white pt-10">
+      <Belief />
+      <AboutBlock />
+      <LatestProjects />
+      <ServiceList />
+      <Showreel />
+      <section className="bg-paper py-24 sm:py-32">
         <div className="wrap">
-          <h2 className="rise overflow-hidden whitespace-nowrap pb-[0.04em] text-[clamp(3.6rem,15.5vw,15.5rem)] font-medium leading-[0.85] tracking-[-0.055em]">
-            <span>QUESTIONS</span>
-          </h2>
-          <div className="mt-6">
-            <FaqList items={faqs.slice(0, 5)} />
-          </div>
+          <SectionHead eyebrow="Process" title="How do we work" />
+          <ProcessPanels />
         </div>
       </section>
-      <ProjectStrip />
+      <Principles />
+      <SiteReels />
+      <Faq />
+      <HomeCta />
     </>
   );
 }

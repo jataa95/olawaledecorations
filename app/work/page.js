@@ -1,30 +1,27 @@
-import PageHero from "@/components/PageHero";
 import WorkBrowser from "@/components/WorkBrowser";
-import { MegaWord } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
 import { projects } from "@/data/site";
 
 export const metadata = {
   title: "Work",
-  description: "Ceilings, lighting, living rooms, staircases, kitchens, exteriors and shop fit-outs by Olawale Decorations Ltd., filmed on site.",
+  description: "Ceilings, lighting, feature walls, kitchens, facades and fit-outs by Olawale Decorations Ltd., each filmed on site.",
 };
 
 export default function WorkPage() {
   return (
-    <>
-      <PageHero
-        title="Rooms we have finished"
-        count={projects.length}
-        note="Homes, halls, kitchens, facades and shops across Ogun State, each one filmed on site by the crew who built it."
-        media={["od-26", "/images/living-hall-4.webp", "od-30", "od-45", "/images/stepped-ceiling.webp", "od-27", "od-41", "/images/mirror-wall-2.webp"]}
-      />
-      <section className="curve-top relative z-10 -mt-16 bg-white pb-32 pt-20">
-        <div className="wrap">
-          <MegaWord className="text-ink">WORK</MegaWord>
-          <div className="mt-10">
-            <WorkBrowser />
-          </div>
+    <section className="pb-24 pt-32 sm:pb-32 sm:pt-40">
+      <div className="wrap">
+        <Eyebrow className="fade-in">Works</Eyebrow>
+        <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <h1 className="fade-in display">Our projects</h1>
+          <p className="fade-in max-w-[20rem] text-[16px] font-medium text-sand lg:pb-3" style={{ animationDelay: ".15s" }}>
+            {projects.length} homes, halls, kitchens, facades and shops, each filmed on site by the crew who built it.
+          </p>
         </div>
-      </section>
-    </>
+        <div className="mt-12">
+          <WorkBrowser />
+        </div>
+      </div>
+    </section>
   );
 }

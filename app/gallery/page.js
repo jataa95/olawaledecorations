@@ -1,4 +1,5 @@
 import GalleryWall from "@/components/GalleryWall";
+import { Eyebrow } from "@/components/ui";
 import { projects, works } from "@/data/site";
 
 export const metadata = {
@@ -8,17 +9,16 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <section className="min-h-svh bg-night pb-28 pt-32 text-white sm:pt-40">
+    <section className="pb-24 pt-32 sm:pb-32 sm:pt-40">
       <div className="wrap">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h1 className="fade-in mega overflow-hidden whitespace-nowrap">GALLERY</h1>
-          <p className="fade-in max-w-[18rem] pb-4 text-[13px] text-white/60">
+        <Eyebrow className="fade-in">Gallery</Eyebrow>
+        <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <h1 className="fade-in display">Photos &amp; reels</h1>
+          <p className="fade-in max-w-[20rem] text-[16px] font-medium text-sand lg:pb-3" style={{ animationDelay: ".15s" }}>
             {works.length} photos and {projects.length} reels from finished rooms and work in progress. Tap any one to see it larger.
           </p>
         </div>
-        <div className="mt-12">
-          <GalleryWall />
-        </div>
+        <div className="mt-12"><GalleryWall /></div>
       </div>
     </section>
   );

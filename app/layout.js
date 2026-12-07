@@ -1,12 +1,12 @@
-import { Onest, Instrument_Serif } from "next/font/google";
+import { Archivo, DM_Sans } from "next/font/google";
 import Header from "@/components/Header";
-import FooterCta from "@/components/FooterCta";
+import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import OjdznCredit from "@/components/OjdznCredit";
 import "./globals.css";
 
-const onest = Onest({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-onest" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--font-instrument" });
+const archivo = Archivo({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-archivo" });
+const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm" });
 
 const siteUrl = "https://olawaledecorations.vercel.app";
 
@@ -25,16 +25,16 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#111112" };
+export const viewport = { themeColor: "#f8f7f3" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${onest.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${dm.variable}`}>
       <body>
         <SmoothScroll />
         <Header />
         <main>{children}</main>
-        <FooterCta />
+        <Footer />
         <OjdznCredit from="olawaledecorations" />
       </body>
     </html>

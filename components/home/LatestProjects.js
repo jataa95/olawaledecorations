@@ -1,0 +1,23 @@
+import ProjectCard from "../ProjectCard";
+import { Button, SectionHead } from "../ui";
+import { projects } from "@/data/site";
+
+// Six featured projects in rows that alternate wide / narrow.
+export default function LatestProjects() {
+  const picks = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)].slice(0, 6);
+  return (
+    <section className="bg-paper pb-24 sm:pb-32">
+      <div className="wrap">
+        <SectionHead eyebrow="Projects" title="Latest projects" action={<Button href="/work">See all projects</Button>} />
+        <div className="mt-12 grid gap-x-3 gap-y-10 md:grid-cols-12 lg:gap-x-4">
+          {picks.map((p, i) => {
+            const wide = Math.floor(i / 2) % 2 === 0 ? i % 2 === 0 : i % 2 === 1;
+            return (
+              <ProjectCard key={p.id} p={p} variant="plain" className={`rv ${wide ? "md:col-span-7" : "md:col-span-5"}`} mediaClass="h-[clamp(300px,34vw,500px)]" />
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

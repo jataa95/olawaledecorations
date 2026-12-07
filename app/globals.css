@@ -1,79 +1,77 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e0e0f;        /* text and dark sections */
-  --color-night: #111112;      /* hero / dark bands */
-  --color-coal: #1a1a1b;       /* cards on dark */
-  --color-mute: #8c9196;       /* secondary text */
-  --color-fog: #f2f3f4;        /* light surfaces */
-  --color-mist: #e9ebec;       /* lines on light */
+  --color-paper: #f8f7f3;      /* page background */
+  --color-ink: #1e1b18;        /* text */
+  --color-umber: #5c554b;      /* nav links, footer details */
+  --color-stone: #7a7266;      /* secondary text */
+  --color-sand: #9a9285;       /* tertiary text, labels */
+  --color-ash: #b8b2a8;        /* inactive text on dark */
+  --color-beige: #e9e6da;      /* cards */
+  --color-line: #e2dfd7;       /* hairlines on paper */
+  --color-coal: #11100f;       /* dark sections */
+  --color-panel: #1b1b1b;      /* cards on dark */
+  --color-accent: #d9532b;     /* buttons, highlights */
+  --color-accent-dark: #b9431f;
+  --color-mute: #7a7266;
   --color-brand-blue: #1f2c86;
   --color-brand-red: #e0352b;
-  --font-sans: var(--font-onest), system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-label: var(--font-dm), system-ui, sans-serif;
 }
 
-html {
-  --edge: max(1.25rem, calc((100vw - 1440px) / 2 + 2rem));
-}
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
-  @apply bg-white font-sans text-[15px] leading-[1.6] text-ink antialiased;
-  letter-spacing: -0.005em;
+  @apply bg-paper font-sans text-[16px] leading-[1.55] text-ink antialiased;
 }
 
-::selection { background: var(--color-ink); color: #fff; }
+::selection { background: var(--color-accent); color: #fff; }
 
 @utility wrap {
-  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10;
 }
 
-/* Huge display words (SERVICES, WORK...) */
-@utility mega {
-  font-size: clamp(4.5rem, 19vw, 19rem);
-  line-height: 0.82;
-  letter-spacing: -0.055em;
-  font-weight: 500;
+/* "(ABOUT US)" style label above headings */
+@utility eyebrow {
+  @apply font-label text-[13px] font-bold uppercase tracking-[0.02em] text-stone sm:text-[14px];
 }
 
-/* Pill button: label + dark circle with arrow */
-@utility pill {
-  @apply inline-flex items-center gap-3 rounded-full border border-ink/10 bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-medium text-ink transition-colors duration-300;
+/* Big uppercase section titles */
+@utility display {
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
 }
 
-/* Curved top edge for sections that slide over a dark one */
-@utility curve-top {
-  border-top-left-radius: 50% clamp(2.5rem, 7vw, 7rem);
-  border-top-right-radius: 50% clamp(2.5rem, 7vw, 7rem);
-}
-@utility curve-bottom {
-  border-bottom-left-radius: 50% clamp(2.5rem, 7vw, 7rem);
-  border-bottom-right-radius: 50% clamp(2.5rem, 7vw, 7rem);
+/* Orange square button */
+@utility btn {
+  @apply inline-flex items-center gap-2 bg-accent px-5 py-3 font-label text-[14px] font-semibold text-paper transition-colors duration-300 hover:bg-accent-dark;
 }
 
 /* Scroll reveal */
 .rv {
   opacity: 0;
-  transform: translateY(40px);
-  filter: blur(8px);
-  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.rv.in { opacity: 1; transform: none; filter: none; }
-
-/* Big word rising out of a clipped line */
-.rise > span { display: inline-block; transform: translateY(105%); transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.rise.in > span { transform: none; }
+.rv.in { opacity: 1; transform: none; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee var(--speed, 40s) linear infinite; }
+.marquee { animation: marquee var(--speed, 50s) linear infinite; }
 
-@keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.fade-in { animation: fade-in 0.6s ease-out both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@utility vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .rv { opacity: 1; transform: none; filter: none; transition: none; }
-  .rise > span { transform: none; transition: none; }
+  .rv { opacity: 1; transform: none; transition: none; }
   .marquee, .fade-in { animation: none; }
 }

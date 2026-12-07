@@ -1,39 +1,40 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-// "Label (→)" pill button. `dark` inverts it for dark backgrounds.
-export function Pill({ href, children, dark = false, external = false, className = "", icon = "right" }) {
-  const Icon = icon === "up" ? ArrowUpRight : ArrowRight;
-  const cls = `pill group ${dark ? "border-white/15 bg-white/5 text-white hover:bg-white hover:text-ink" : "hover:bg-ink hover:text-white"} ${className}`;
+export function Eyebrow({ children, className = "" }) {
+  return <p className={`eyebrow ${className}`}>({children})</p>;
+}
+
+// Orange square button. External links open in a new tab.
+export function Button({ href, children, external, className = "", ...rest }) {
   const inner = (
     <>
       {children}
-      <span className={`flex h-7 w-7 items-center justify-center rounded-full transition-transform duration-300 group-hover:-rotate-45 ${dark ? "bg-white text-ink group-hover:bg-ink group-hover:text-white" : "bg-ink text-white group-hover:bg-white group-hover:text-ink"}`}>
-        <Icon size={14} strokeWidth={2} />
-      </span>
+      <ArrowRight size={15} strokeWidth={2.2} />
     </>
   );
-  return external ? (
-    <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
-  ) : (
-    <Link href={href} className={cls}>{inner}</Link>
+  if (external)
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={`btn ${className}`} {...rest}>
+        {inner}
+      </a>
+    );
+  return (
+    <Link href={href} className={`btn ${className}`} {...rest}>
+      {inner}
+    </Link>
   );
 }
 
-// Small label chip, e.g. on project cards.
-export function Tag({ children, dark = false }) {
+// Label, big title and an optional action on the right.
+export function SectionHead({ eyebrow, title, action, center = false, dark = false, as: Tag = "h2", className = "" }) {
   return (
-    <span className={`rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur-md ${dark ? "bg-black/40 text-white" : "bg-white/75 text-ink"}`}>
-      {children}
-    </span>
-  );
-}
-
-// Huge clipped word that rises into place (SERVICES, WORK, ...).
-export function MegaWord({ children, className = "", as: As = "h2" }) {
-  return (
-    <As className={`rise overflow-hidden mega whitespace-nowrap pb-[0.06em] ${className}`}>
-      <span>{children}</span>
-    </As>
+    <div className={`${center ? "text-center" : ""} ${className}`}>
+      {eyebrow && <Eyebrow className={`rv ${dark ? "!text-white/70" : ""}`}>{eyebrow}</Eyebrow>}
+      <div className={`mt-3 flex flex-col gap-6 ${center ? "items-center" : "sm:flex-row sm:items-end sm:justify-between"}`}>
+        <Tag className={`rv display ${dark ? "text-white" : ""}`}>{title}</Tag>
+        {action && <div className="rv shrink-0 sm:pb-3">{action}</div>}
+      </div>
+    </div>
   );
 }
