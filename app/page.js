@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import HeroVideo from "@/components/HeroVideo";
+import HeroShowreel from "@/components/HeroShowreel";
 import Heading from "@/components/Heading";
 import FeaturedReels from "@/components/FeaturedReels";
 import LoopVideo from "@/components/LoopVideo";
@@ -16,10 +16,10 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="relative h-svh min-h-[640px] text-white">
-        <HeroVideo />
-        <div className="container-x relative flex h-full flex-col justify-end pb-32 sm:pb-36">
+        <HeroShowreel />
+        <div className="container-x relative flex h-full flex-col justify-end pb-32 sm:pb-36 lg:justify-center lg:pb-16 lg:pr-[28rem]">
           <p className="hero-text label-en !text-rose-light">Interior &amp; exterior designing · Abeokuta</p>
-          <h1 className="hero-text mt-6 max-w-4xl font-display text-[2.6rem] leading-[1.12] sm:text-7xl lg:text-[5.5rem]" style={{ animationDelay: "1.3s" }}>
+          <h1 className="hero-text mt-6 max-w-4xl font-display text-[2.6rem] leading-[1.12] sm:text-7xl lg:text-[4.25rem] xl:text-[5rem]" style={{ animationDelay: "1.3s" }}>
             Step into the space you’ve been picturing.
           </h1>
           <p className="hero-text mt-6 max-w-xl text-white/85 sm:text-lg" style={{ animationDelay: "1.45s" }}>
