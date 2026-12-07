@@ -1,19 +1,30 @@
 # Olawale Decorations Ltd.
 
-Website for Olawale Decorations Ltd. (Interior & Exterior Designing, Abeokuta). Built with Next.js 16 and Tailwind CSS 4.
+Website for Olawale Decorations Ltd. (Interior & Exterior Designing, Abeokuta). Built with Next.js 16 (App Router), Tailwind CSS 4 and Lenis smooth scrolling.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Business details (phone, WhatsApp, email, address, socials) live in `data/site.js`. The contact form sends to WhatsApp or email once one of those is filled in.
+All content (business details, services, projects, photos, FAQ) lives in `data/site.js`. Forms open WhatsApp with the message filled in.
 
 ## Pages
 
-- `/` landing page: video hero, featured reels, services, process, FAQ
-- `/works` filterable video projects (`?c=ceilings`, `living`, `stairs`, `joinery`, `exteriors`, `commercial`, `onsite`) plus the photo gallery
-- `/services`, `/about`, `/contact` (enquiry form → WhatsApp or email)
+- `/` landing page: scroll-driven hero, intro, services carousel, work stack, principles slider, gallery teaser, FAQ, project strip
+- `/work` all video projects, filterable (`?c=ceilings`, `living`, `stairs`, `joinery`, `exteriors`, `commercial`, `onsite`), grid or list view
+- `/work/[slug]` one page per project: reel, brief, scope, related projects
+- `/services` the six services, the process and the full FAQ
+- `/gallery` every photo and reel in one wall, with a lightbox
+- `/about`, `/contact` (brief form → WhatsApp)
+
+`/works` redirects to `/work`.
+
+## Layout
+
+- `app/` pages, `components/` shared UI, `components/home/` landing page sections
+- `components/useProgress.js` gives scroll progress (0–1) for sticky and pass-through sections
+- `.rv` (fade up) and `.rise` (clipped headline) animate in when they enter the screen, see `components/SmoothScroll.js`
 
 ## Project videos
 

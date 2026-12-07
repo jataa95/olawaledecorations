@@ -1,97 +1,83 @@
-import PageHero from "@/components/PageHero";
-import Heading from "@/components/Heading";
+import Image from "next/image";
+import { ArrowUpRight, Clock as ClockIcon, MapPin } from "lucide-react";
+import Clock from "@/components/Clock";
 import ContactForm from "@/components/ContactForm";
-import Faq from "@/components/Faq";
+import LoopVideo from "@/components/LoopVideo";
+import { MegaWord } from "@/components/ui";
 import { site } from "@/data/site";
 
 export const metadata = {
   title: "Contact",
-  description: "Book a free site visit or ask for a quote from Olawale Decorations Ltd., Abeokuta, Ogun State.",
+  description: "Book a free site visit or send a brief to Olawale Decorations Ltd., Abeokuta, Ogun State.",
 };
 
 export default function ContactPage() {
-  const channels = [
-    site.phone && { label: "Phone", value: site.phone, href: site.phoneHref },
-    site.whatsapp && { label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${site.whatsapp}` },
-    site.email && { label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { label: "TikTok", value: "@olawale_konceptz", href: site.socials.tiktok },
-    site.socials.instagram && { label: "Instagram", value: "Instagram", href: site.socials.instagram },
-    site.socials.facebook && { label: "Facebook", value: "Facebook", href: site.socials.facebook },
-  ].filter(Boolean);
+  const cells = [
+    { label: "WhatsApp us", value: "Chat with the team", href: `https://wa.me/${site.whatsapp}`, icon: ArrowUpRight },
+    { label: "Call the studio", value: site.phone, href: site.phoneHref, icon: ArrowUpRight },
+    { label: "Abeokuta, local time", value: <Clock />, icon: MapPin },
+    { label: "Follow on TikTok", value: "@olawale_konceptz", href: site.socials.tiktok, icon: ArrowUpRight },
+  ];
 
   return (
     <>
-      <PageHero
-        crumb="CONTACT"
-        en="Contact"
-        label="Book a free site visit"
-        intro="Building, renovating or just thinking about it? Tell us about your space. We’re happy to visit, measure and share ideas before you commit to anything."
-      />
-
-      <section id="form" className="section scroll-mt-24">
-        <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
-          <aside>
-            <p className="label-en">Reach us</p>
-            <ul className="mt-6 border-t border-ink/15">
-              {channels.map((c) => (
-                <li key={c.label} className="border-b border-ink/15">
-                  <a href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="flex items-center justify-between gap-6 py-5 hover:text-rose">
-                    <span className="text-sm text-muted">{c.label}</span>
-                    <span className="text-ink">{c.value}</span>
-                  </a>
-                </li>
-              ))}
-              <li className="flex items-center justify-between gap-6 border-b border-ink/15 py-5">
-                <span className="text-sm text-muted">Studio</span>
-                <span className="text-right text-ink">{site.address ?? site.city}</span>
+      <section className="flex min-h-[86svh] flex-col justify-between bg-night pb-0 pt-32 text-white sm:pt-40">
+        <h1 className="wrap fade-in text-[clamp(3rem,7vw,6.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">Let’s talk about<br />your space.</h1>
+        <ul className="wrap mt-16 grid border-t border-white/10 sm:grid-cols-2">
+          {cells.map((c, i) => {
+            const Icon = c.icon;
+            const Tag = c.href ? "a" : "div";
+            return (
+              <li key={c.label} className={`border-b border-white/10 ${i % 2 ? "sm:border-l sm:pl-8" : "sm:pr-8"}`}>
+                <Tag {...(c.href ? { href: c.href, target: c.href.startsWith("http") ? "_blank" : undefined, rel: "noreferrer" } : {})} className="group flex items-center justify-between py-6">
+                  <span>
+                    <span className="block text-[11px] text-white/45">{c.label}</span>
+                    <span className="mt-1 block text-[clamp(1.3rem,2vw,1.75rem)] tracking-[-0.02em]">{c.value}</span>
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition-colors group-hover:bg-white group-hover:text-ink"><Icon size={15} /></span>
+                </Tag>
               </li>
-              {site.hours && (
-                <li className="flex items-center justify-between gap-6 border-b border-ink/15 py-5">
-                  <span className="text-sm text-muted">Hours</span>
-                  <span className="text-ink">{site.hours}</span>
-                </li>
-              )}
-            </ul>
+            );
+          })}
+        </ul>
+      </section>
 
-            <div className="mt-12 rounded-[12px] bg-mist p-8">
-              <p className="font-display text-2xl text-ink">What happens next</p>
-              <ol className="mt-5 space-y-4 text-sm text-ink-light">
+      <section className="bg-white pb-24 pt-20 sm:pb-32">
+        <div className="wrap">
+          <MegaWord className="text-ink">CONTACT</MegaWord>
+          <div className="mt-12 grid gap-14 lg:grid-cols-[1fr_2fr] lg:gap-20">
+            <aside>
+              <div className="rv relative aspect-[4/5] overflow-hidden rounded-[16px] bg-ink"><LoopVideo id="od-45" /></div>
+              <ol className="rv mt-8 border-t border-ink/10">
                 {[
-                  "We reply to arrange a convenient time to visit.",
-                  "We visit, measure and talk through ideas, free of charge.",
-                  "You get a design and a clear quote before any work starts.",
-                ].map((t, i) => (
-                  <li key={t} className="flex gap-4">
-                    <span className="font-en text-rose">{String(i + 1).padStart(2, "0")}</span> {t}
+                  ["We reply on WhatsApp", "A real person from the crew, not an autoresponder."],
+                  ["A free site visit", "We measure, look at the light and talk through ideas."],
+                  ["A clear quote", "Design, materials, labour and timeline before work starts."],
+                ].map(([t, d], i) => (
+                  <li key={t} className="flex gap-4 border-b border-ink/10 py-4">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink/15 text-[11px]">{i + 1}</span>
+                    <span>
+                      <span className="block text-[14px] font-medium">{t}</span>
+                      <span className="block text-[12px] text-mute">{d}</span>
+                    </span>
                   </li>
                 ))}
               </ol>
-            </div>
-
-            <div className="mt-12">
-              <p className="label-en">Service area</p>
-              <p className="mt-4 font-display text-2xl text-ink">Ogun State</p>
-              <p className="mt-1 text-sm text-ink-light">Abeokuta and surrounding areas</p>
-              <p className="mt-6 font-display text-2xl text-ink">Elsewhere in Nigeria</p>
-              <p className="mt-1 text-sm text-ink-light">Planning a project in another city? Get in touch and we’ll talk it through.</p>
-            </div>
-          </aside>
-
-          <div>
-            <h2 className="font-display text-4xl text-ink sm:text-5xl">Tell us about your space</h2>
-            <p className="mt-4 text-ink-light">A few details help us come prepared. Fields marked * are required.</p>
-            <div className="mt-10">
-              <ContactForm />
-            </div>
+            </aside>
+            <div className="rv"><ContactForm /></div>
           </div>
-        </div>
-      </section>
 
-      <section id="faq" className="section bg-paper scroll-mt-24">
-        <div className="container-x grid gap-12 md:grid-cols-[1fr_2fr]">
-          <Heading en="FAQ" label="Questions we often get" />
-          <div className="js-slideup">
-            <Faq />
+          <div className="rv relative mt-24 h-[52svh] overflow-hidden rounded-[18px] bg-ink text-white">
+            <Image src="/images/living-hall-1.webp" alt="" fill sizes="100vw" className="object-cover opacity-80" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
+            <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-6 sm:inset-x-10 sm:bottom-10">
+              <div>
+                <p className="text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-none tracking-[-0.05em]">Abeokuta</p>
+                <p className="mt-3 text-[13px] text-white/75">{site.address ?? "Abeokuta, Ogun State"} · working across Nigeria</p>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address ?? "Abeokuta, Ogun State, Nigeria")}`} target="_blank" rel="noreferrer" className="mt-1 inline-block text-[13px] underline underline-offset-4">Open in Google Maps</a>
+              </div>
+              <span className="flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1.5 text-[12px] backdrop-blur"><ClockIcon size={12} /> <Clock /></span>
+            </div>
           </div>
         </div>
       </section>

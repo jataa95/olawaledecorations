@@ -19,47 +19,14 @@ export const site = {
   },
 };
 
-// Main navigation (header bar on desktop, full-screen menu on phones).
+// Main navigation (menu card and footer).
 export const nav = [
   { label: "Home", href: "/" },
-  { label: "Works", href: "/works" },
-  { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
-];
-
-// Grouped links for the full-screen menu and footer.
-export const menu = [
-  {
-    title: "Works",
-    links: [
-      { label: "All projects", href: "/works" },
-      { label: "Ceilings & lighting", href: "/works?c=ceilings" },
-      { label: "Living spaces", href: "/works?c=living" },
-      { label: "Exteriors", href: "/works?c=exteriors" },
-      { label: "On site", href: "/works?c=onsite" },
-    ],
-  },
-  {
-    title: "Services",
-    links: [
-      { label: "POP & false ceilings", href: "/services#ceilings" },
-      { label: "Lighting design", href: "/services#lighting" },
-      { label: "Walls & joinery", href: "/services#walls" },
-      { label: "Kitchens & wardrobes", href: "/services#kitchens" },
-      { label: "Exterior finishing", href: "/services#exteriors" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About us", href: "/about" },
-      { label: "How we work", href: "/about#process" },
-      { label: "Studio", href: "/about#studio" },
-      { label: "Contact", href: "/contact" },
-      { label: "FAQ", href: "/contact#faq" },
-    ],
-  },
 ];
 
 export const philosophy = [
@@ -95,6 +62,7 @@ export const process = [
 export const services = [
   {
     id: "ceilings",
+    icon: "Layers",
     category: "Ceilings",
     title: "POP & false ceilings",
     text: "Layered POP ceilings, coves and custom curves designed around the room.",
@@ -105,6 +73,7 @@ export const services = [
   },
   {
     id: "lighting",
+    icon: "Lightbulb",
     category: "Lighting",
     title: "Lighting design & installation",
     text: "Track, cove, linear LED and accent lighting, planned with the ceiling.",
@@ -115,6 +84,7 @@ export const services = [
   },
   {
     id: "walls",
+    icon: "Frame",
     category: "Walls",
     title: "Feature walls & panelling",
     text: "TV walls, fluted panels, mirror walls and wall mouldings.",
@@ -125,6 +95,7 @@ export const services = [
   },
   {
     id: "kitchens",
+    icon: "CookingPot",
     category: "Joinery",
     title: "Kitchens & wardrobes",
     text: "Fitted kitchens, built-in wardrobes and storage, made to measure.",
@@ -135,6 +106,7 @@ export const services = [
   },
   {
     id: "interiors",
+    icon: "Sofa",
     category: "Interiors",
     title: "Full interior fit-outs",
     text: "Homes, offices and retail spaces, from bare walls to move-in ready.",
@@ -145,17 +117,18 @@ export const services = [
   },
   {
     id: "exteriors",
+    icon: "Building2",
     category: "Exteriors",
     title: "Exterior finishing & facade lighting",
     text: "Facade finishes and lighting that make the outside look as good as the inside.",
     long: "Stone and brick-effect cladding, rendered facades, columns and architectural lighting that makes a building stand out after dark. The outside gets the same care as the living room.",
     points: ["Stone and tile cladding", "Columns and facade detailing", "Wall washers and light slots", "Gate and forecourt lighting"],
-    image: "/videos/site-exterior.jpg",
+    image: "/projects/od-27.webp",
     video: "od-27",
   },
 ];
 
-// Video projects for /works. Filter keys match `projectCategories`.
+// Video projects for /work. Filter keys match `projectCategories`.
 // Files live in /public/projects: od-XX.mp4 (full, muted), od-XX-loop.mp4 (6s preview), od-XX.webp (poster).
 export const projectCategories = [
   { key: "all", label: "All" },
@@ -168,7 +141,7 @@ export const projectCategories = [
   { key: "onsite", label: "On site" },
 ];
 
-export const projects = [
+const projectList = [
   {
     id: "od-26",
     category: "ceilings",
@@ -361,6 +334,13 @@ export const projects = [
   },
 ];
 
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+// Each project gets a URL slug for /work/[slug].
+export const projects = projectList.map((p) => ({ ...p, slug: slugify(p.title) }));
+
+export const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.key, c.label]));
+
 export const faqs = [
   {
     q: "Do you only work in Abeokuta?",
@@ -403,8 +383,4 @@ export const works = [
   { src: "/images/mirror-wall-1.webp", title: "Entrance mirror wall", caption: "Mirror wall greeting guests at the entrance", alt: "Mirror wall in a hall with a decorative plant" },
   { src: "/images/track-lights-1.webp", title: "Staircase lighting", caption: "Track lights over a stairwell", alt: "Track lighting above a staircase" },
   { src: "/images/living-hall-6.webp", title: "Feature ceiling", caption: "Curved light details framing the room", alt: "Ceiling with curved light features" },
-];
-
-export const news = [
-  { date: "2026.11.06", category: "Notice", title: "Our new website is live." },
 ];

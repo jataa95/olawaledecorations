@@ -3,135 +3,94 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight, Asterisk, X } from "lucide-react";
 import Logo from "./Logo";
-import Arrow from "./Arrow";
-import { menu, nav, site } from "@/data/site";
+import LoopVideo from "./LoopVideo";
+import { nav, site } from "@/data/site";
 
-// Transparent over the home hero, white once scrolled (or on inner pages).
-// Desktop shows the main links inline; "MENU" opens a full-screen overlay.
+// Wordmark on the left (inverts over light/dark sections), and on the right a
+// "start a project" button and a menu button that opens a floating link card.
 export default function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const light = pathname === "/" && !scrolled && !open;
+  }, []);
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          light ? "bg-transparent" : "bg-white/95 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur"
-        }`}
-      >
-        <div className="flex h-20 items-center justify-between pl-5 sm:h-24 sm:pl-10">
-          <Link href="/" aria-label="Olawale Decorations home" onClick={() => setOpen(false)}>
-            <Logo light={light} />
-          </Link>
+      <Link href="/" aria-label="Olawale Decorations, home" className="fixed left-5 top-5 z-50 text-white mix-blend-difference sm:left-8 sm:top-7">
+        <Logo mono />
+      </Link>
 
-          <div className="flex h-full items-center">
-            <nav className={`mr-8 hidden items-center gap-8 lg:flex ${light ? "text-white" : "text-ink"}`} aria-label="Main">
-              {nav.slice(1).map((l) => {
-                const active = pathname === l.href;
-                return (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`relative font-en text-[13px] uppercase tracking-[0.2em] after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-current after:transition-all after:duration-500 ${
-                      active ? "after:w-full" : "after:w-0 hover:after:w-full"
-                    }`}
-                  >
-                    {l.label}
-                  </Link>
-                );
-              })}
-            </nav>
-            <Link
-              href="/contact"
-              className="hidden h-full items-center bg-indigo px-8 text-sm tracking-[0.1em] text-white hover:bg-rose md:flex"
-            >
-              Book a site visit
-            </Link>
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-label={open ? "Close menu" : "Open menu"}
-              className={`flex h-full w-20 flex-col lg:hidden items-center justify-center gap-2 sm:w-24 ${
-                light ? "text-white" : "text-ink"
-              } ${open ? "bg-mist" : ""}`}
-            >
-              <span className="relative block h-2 w-8">
-                <span className={`absolute left-0 h-px w-full bg-current transition-all duration-400 ${open ? "top-1 rotate-[20deg]" : "top-0"}`} />
-                <span className={`absolute left-0 h-px w-full bg-current transition-all duration-400 ${open ? "top-1 -rotate-[20deg]" : "top-2"}`} />
-              </span>
-              <span className="font-en text-[10px] tracking-[0.25em]">{open ? "CLOSE" : "MENU"}</span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div
-        className={`bg-paper fixed inset-0 z-40 overflow-y-auto pt-24 transition-opacity duration-500 sm:pt-28 ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-        aria-hidden={!open}
-      >
-        <div className="container-x grid gap-12 py-10 lg:grid-cols-[1fr_2fr] lg:py-20">
-          <div>
-            <p className="font-display text-4xl text-ink sm:text-5xl">Menu</p>
-            <p className="mt-3 text-sm text-ink-light">{site.name}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:max-w-xs">
-              <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-dark">
-                Book a site visit <Arrow />
-              </Link>
-              <Link href="/works" onClick={() => setOpen(false)} className="btn btn-line">
-                See our work <Arrow />
-              </Link>
-            </div>
-            <ul className="mt-12 space-y-1">
-              {nav.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} onClick={() => setOpen(false)} className="font-display text-3xl text-ink hover:text-rose sm:text-4xl">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <nav className="grid gap-10 sm:grid-cols-3">
-            {menu.map((group) => (
-              <div key={group.title}>
-                <p className="label-en border-b border-ink/15 pb-3">{group.title}</p>
-                <ul className="mt-4 space-y-3">
-                  {group.links.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} onClick={() => setOpen(false)} className="group flex items-center justify-between text-ink hover:text-rose">
-                        {l.label}
-                        <Arrow className="opacity-40 group-hover:translate-x-1 group-hover:opacity-100" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
+      <div className="fixed right-4 top-4 z-50 flex items-center gap-2 sm:right-6 sm:top-5">
+        <Link
+          href="/contact"
+          aria-label="Start a project"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white ring-1 ring-white/15 transition-transform duration-500 hover:rotate-90"
+        >
+          <Asterisk size={20} strokeWidth={2.5} />
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="menu-card"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#a9adb2]/70 text-ink backdrop-blur-md transition-colors hover:bg-white"
+        >
+          {open ? (
+            <X size={18} />
+          ) : (
+            <span className="flex w-4 flex-col items-end gap-[5px]" aria-hidden="true">
+              <span className="h-[1.5px] w-4 bg-current" />
+              <span className="h-[1.5px] w-2.5 bg-current" />
+            </span>
+          )}
+        </button>
       </div>
+
+      {/* click-away layer */}
+      <div onClick={() => setOpen(false)} className={`fixed inset-0 z-40 ${open ? "" : "pointer-events-none"}`} aria-hidden="true" />
+
+      <nav
+        id="menu-card"
+        aria-label="Main"
+        className={`fixed right-4 top-[4.75rem] z-50 w-[min(22rem,calc(100vw-2rem))] origin-top-right rounded-[22px] bg-[#d9dcdf]/85 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-500 sm:right-6 sm:top-[5.25rem] ${
+          open ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"
+        }`}
+      >
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-ink">
+          <LoopVideo id="od-45" />
+        </div>
+        <ul className="px-3 pb-2 pt-4">
+          {nav.map((l, i) => {
+            const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+            return (
+              <li key={l.href} style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }} className={`transition-all duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}>
+                <Link href={l.href} className="group flex items-center justify-between py-0.5 text-[2rem] font-medium leading-[1.2] tracking-[-0.03em] text-ink">
+                  <span className={active ? "" : "transition-opacity group-hover:opacity-60"}>
+                    {l.label}
+                    {active && <span className="ml-2 inline-block h-2 w-2 -translate-y-1 rounded-full bg-brand-red" />}
+                  </span>
+                  <ArrowUpRight size={16} className="opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mx-3 flex justify-between border-t border-ink/10 py-3 text-[13px] text-ink/55">
+          <a href={site.phoneHref} className="hover:text-ink">{site.phone}</a>
+          <span>Abeokuta, Ogun State</span>
+        </div>
+      </nav>
     </>
   );
 }

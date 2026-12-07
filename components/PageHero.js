@@ -1,24 +1,29 @@
-import Link from "next/link";
+import Image from "next/image";
 import LoopVideo from "./LoopVideo";
 
-// Header band for inner pages: breadcrumb, big title, intro, optional reel.
-export default function PageHero({ crumb, en, label, intro, video }) {
+// Dark page opener: a drifting strip of media across the top, a large title
+// bottom-left (with an optional count) and a short note bottom-right.
+export default function PageHero({ title, count, note, media = [] }) {
+  const strip = [...media, ...media];
   return (
-    <section className="bg-paper relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-44">
-      <div className="container-x grid items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <nav className="mb-10 font-en text-xs tracking-[0.15em] text-muted" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink">HOME</Link> <span className="mx-2">/</span> {crumb}
-          </nav>
-          <h1 className="hero-text font-display text-6xl leading-none text-ink sm:text-8xl lg:text-[7.5rem]">{en}</h1>
-          <p className="hero-text mt-5 text-sm tracking-[0.15em] text-ink-light" style={{ animationDelay: "0.15s" }}>{label}</p>
-          {intro && <p className="hero-text mt-10 max-w-xl text-ink-light" style={{ animationDelay: "0.3s" }}>{intro}</p>}
+    <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-night pb-10 pt-28 text-white sm:pb-14">
+      {media.length > 0 && (
+        <div className="fade-in overflow-hidden" aria-hidden="true">
+          <ul className="marquee flex w-max gap-3" style={{ "--speed": "70s" }}>
+            {strip.map((m, i) => (
+              <li key={i} className={`relative shrink-0 overflow-hidden rounded-[12px] bg-coal ${i % 3 === 1 ? "h-[34svh] w-[24svh]" : i % 3 === 2 ? "mt-6 h-[28svh] w-[38svh]" : "h-[30svh] w-[22svh]"}`}>
+                {m.startsWith("od-") ? <LoopVideo id={m} eager={i < 6} /> : <Image src={m} alt="" fill sizes="30vh" className="object-cover" />}
+              </li>
+            ))}
+          </ul>
         </div>
-        {video && (
-          <div className="hero-text relative mx-auto hidden aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[12px] lg:block" style={{ animationDelay: "0.4s" }}>
-            <LoopVideo id={video} eager />
-          </div>
-        )}
+      )}
+      <div className="wrap mt-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <h1 className="fade-in text-[clamp(3rem,7.5vw,7rem)] font-medium leading-[0.95] tracking-[-0.05em]" style={{ animationDelay: ".15s" }}>
+          {title}
+          {count != null && <sup className="ml-1 align-super text-[0.22em] font-normal tracking-normal text-white/60">{count}</sup>}
+        </h1>
+        {note && <p className="fade-in max-w-[19rem] text-[13px] leading-relaxed text-white/60" style={{ animationDelay: ".3s" }}>{note}</p>}
       </div>
     </section>
   );

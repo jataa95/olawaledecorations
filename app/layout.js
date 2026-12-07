@@ -1,44 +1,41 @@
-import { Cardo, Jost, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Onest, Instrument_Serif } from "next/font/google";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import Loader from "@/components/Loader";
-import Reveal from "@/components/Reveal";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import FooterCta from "@/components/FooterCta";
+import SmoothScroll from "@/components/SmoothScroll";
+import OjdznCredit from "@/components/OjdznCredit";
 import "./globals.css";
-import OjdznCredit from "../components/OjdznCredit";
 
-const cardo = Cardo({ subsets: ["latin"], weight: ["400", "700"], style: ["normal", "italic"], variable: "--font-cardo" });
-const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost" });
-const zen = Zen_Kaku_Gothic_New({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-zen" });
+const onest = Onest({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-onest" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--font-instrument" });
 
 const siteUrl = "https://olawaledecorations.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Olawale Decorations Ltd. | Interior & Exterior Designing in Abeokuta",
+    default: "Olawale Decorations Ltd. | Interior & Exterior Design, Abeokuta",
     template: "%s | Olawale Decorations Ltd.",
   },
   description:
-    "POP ceilings, lighting design, mirror walls, chandeliers and full interior and exterior finishing by Olawale Decorations Ltd., Abeokuta, Ogun State.",
+    "POP ceilings, lighting design, feature walls, kitchens, wardrobes and exterior finishing, designed and built by Olawale Decorations Ltd. in Abeokuta, Ogun State.",
   openGraph: {
     title: "Olawale Decorations Ltd.",
-    description: "Interior & exterior designing: ceilings, lighting, mirror walls and more.",
-    images: ["/images/living-hall-4.webp"],
+    description: "Interior & exterior design and build: ceilings, lighting, walls, joinery and facades.",
+    images: ["/showreel/showreel.webp"],
   },
 };
 
+export const viewport = { themeColor: "#111112" };
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${cardo.variable} ${jost.variable} ${zen.variable}`}>
+    <html lang="en" className={`${onest.variable} ${instrument.variable}`}>
       <body>
-        <Loader />
+        <SmoothScroll />
         <Header />
         <main>{children}</main>
-        <Footer />
+        <FooterCta />
         <OjdznCredit from="olawaledecorations" />
-        <WhatsAppButton />
-        <Reveal />
       </body>
     </html>
   );

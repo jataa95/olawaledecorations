@@ -1,7 +1,7 @@
-export function LogoMark({ className = "", light = false }) {
-  // Roof mark redrawn from the business card: blue roof, red slanted roof, sparkle.
-  const blue = light ? "#ffffff" : "var(--color-brand-blue)";
-  const red = light ? "#ffffff" : "var(--color-brand-red)";
+export function LogoMark({ className = "", mono = false }) {
+  // Roof mark from the business card: blue roof, red slanted roof, sparkle.
+  const blue = mono ? "currentColor" : "var(--color-brand-blue)";
+  const red = mono ? "currentColor" : "var(--color-brand-red)";
   return (
     <svg viewBox="0 0 120 70" className={className} aria-hidden="true">
       <path d="M8 66 L38 14 L44 18 L16 66 Z" fill={red} />
@@ -13,14 +13,12 @@ export function LogoMark({ className = "", light = false }) {
   );
 }
 
-export default function Logo({ light = false }) {
+// Letter-spaced wordmark. `mono` draws the mark in the current text colour.
+export default function Logo({ mono = false, className = "" }) {
   return (
-    <span className={`flex items-center gap-3 ${light ? "text-white" : "text-ink"}`}>
-      <LogoMark className="h-8 w-auto sm:h-9" light={light} />
-      <span className="leading-none">
-        <span className="block font-en text-lg font-medium tracking-[0.12em] sm:text-xl">OLAWALE</span>
-        <span className="mt-1 block font-en text-[9px] tracking-[0.3em] opacity-75">DECORATIONS LTD.</span>
-      </span>
+    <span className={`flex items-center gap-2.5 ${className}`}>
+      <LogoMark className="h-6 w-auto" mono={mono} />
+      <span className="text-[15px] font-semibold tracking-[0.32em]">OLAWALE</span>
     </span>
   );
 }
