@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Arrow from "./Arrow";
-import { menu, site } from "@/data/site";
+import { menu, nav, site } from "@/data/site";
 
-// Transparent over the hero, white once scrolled (or on inner pages).
-// "MENU" opens a full-screen overlay with grouped links, as on the reference.
+// Transparent over the home hero, white once scrolled (or on inner pages).
+// Desktop shows the main links inline; "MENU" opens a full-screen overlay.
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -43,16 +43,25 @@ export default function Header() {
           </Link>
 
           <div className="flex h-full items-center">
-            <div className={`mr-8 hidden text-right lg:block ${light ? "text-white" : "text-ink"}`}>
-              {site.phone ? (
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-en text-xl tracking-[0.08em]">{site.phone}</a>
-              ) : (
-                <p className="font-en text-sm tracking-[0.15em]">{site.city}</p>
-              )}
-              <p className="text-[11px] tracking-[0.1em] opacity-70">{site.hours ?? site.tagline}</p>
-            </div>
+            <nav className={`mr-8 hidden items-center gap-8 lg:flex ${light ? "text-white" : "text-ink"}`} aria-label="Main">
+              {nav.slice(1).map((l) => {
+                const active = pathname === l.href;
+                return (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative font-en text-[13px] uppercase tracking-[0.2em] after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-current after:transition-all after:duration-500 ${
+                      active ? "after:w-full" : "after:w-0 hover:after:w-full"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
+            </nav>
             <Link
-              href="/#contact"
+              href="/contact"
               className="hidden h-full items-center bg-indigo px-8 text-sm tracking-[0.1em] text-white hover:bg-rose md:flex"
             >
               Book a site visit
@@ -62,7 +71,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
-              className={`flex h-full w-20 flex-col items-center justify-center gap-2 sm:w-24 ${
+              className={`flex h-full w-20 flex-col lg:hidden items-center justify-center gap-2 sm:w-24 ${
                 light ? "text-white" : "text-ink"
               } ${open ? "bg-mist" : ""}`}
             >
@@ -87,13 +96,22 @@ export default function Header() {
             <p className="font-display text-4xl text-ink sm:text-5xl">Menu</p>
             <p className="mt-3 text-sm text-ink-light">{site.name}</p>
             <div className="mt-10 flex flex-col gap-3 sm:max-w-xs">
-              <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-dark">
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-dark">
                 Book a site visit <Arrow />
               </Link>
-              <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-line">
-                Get a free quote <Arrow />
+              <Link href="/works" onClick={() => setOpen(false)} className="btn btn-line">
+                See our work <Arrow />
               </Link>
             </div>
+            <ul className="mt-12 space-y-1">
+              {nav.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={() => setOpen(false)} className="font-display text-3xl text-ink hover:text-rose sm:text-4xl">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <nav className="grid gap-10 sm:grid-cols-3">
             {menu.map((group) => (

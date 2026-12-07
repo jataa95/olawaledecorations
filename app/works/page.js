@@ -1,33 +1,43 @@
-import Link from "next/link";
 import Heading from "@/components/Heading";
+import PageHero from "@/components/PageHero";
+import ProjectsBrowser from "@/components/ProjectsBrowser";
 import WorksGrid from "@/components/WorksGrid";
 import ContactBlock from "@/components/ContactBlock";
-import { works } from "@/data/site";
+import { projects, works } from "@/data/site";
 
 export const metadata = {
   title: "Works",
-  description: "Ceilings, lighting, mirror walls and chandeliers by Olawale Decorations Ltd.",
+  description:
+    "Video tours of POP ceilings, lighting, TV walls, kitchens, staircases, exteriors and boutique fit-outs by Olawale Decorations Ltd., Abeokuta.",
 };
 
 export default function WorksPage() {
   return (
     <>
-      <section className="bg-paper pb-20 pt-36 sm:pb-28 sm:pt-48">
+      <PageHero
+        crumb="WORKS"
+        en="Works"
+        label={`${projects.length} projects on film, plus finished-room photos`}
+        intro="Every reel below is a real job by our crew: ceilings and lighting, living rooms, stairs, kitchens, exteriors and commercial spaces, plus a look behind the scenes. Tap any reel to watch it in full."
+        video="od-45"
+      />
+
+      <section className="pb-24 pt-4 sm:pb-36">
         <div className="container-x">
-          <nav className="mb-10 font-en text-xs tracking-[0.15em] text-muted" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-ink">HOME</Link> <span className="mx-2">/</span> WORKS
-          </nav>
-          <Heading en="Works" label="Our projects" />
-          <p className="js-slideup mt-10 max-w-xl text-ink-light">
-            A collection of ceilings, lighting and feature walls we have designed and built. Tap any photo to see it larger.
-          </p>
+          <ProjectsBrowser />
         </div>
       </section>
-      <section className="section">
+
+      <section id="photos" className="section bg-paper-2">
         <div className="container-x">
+          <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <Heading en="Photos" label="Finished rooms" />
+            <p className="js-slideup max-w-md text-ink-light">Stills from completed homes. Tap any photo to see it larger.</p>
+          </div>
           <WorksGrid items={works} />
         </div>
       </section>
+
       <ContactBlock />
     </>
   );

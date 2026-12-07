@@ -39,7 +39,7 @@ export default function Footer() {
       <div className="container-x mt-20 flex flex-col gap-4 border-t border-ink/15 py-8 text-xs text-ink-light sm:flex-row sm:items-center sm:justify-between">
         <div className="flex gap-6">
           <a href={site.socials.tiktok} target="_blank" rel="noreferrer" className="hover:text-ink">TikTok</a>
-          <Link href="/#contact" className="hover:text-ink">Contact</Link>
+          <Link href="/contact" className="hover:text-ink">Contact</Link>
         </div>
         <p className="font-en tracking-[0.15em]">©{new Date().getFullYear()} OLAWALE DECORATIONS LTD. RC {site.rcNumber}</p>
       </div>

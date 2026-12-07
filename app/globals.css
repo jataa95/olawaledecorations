@@ -120,3 +120,38 @@ a, button, svg {
   .js-slideup { opacity: 1; transform: none; transition: none; }
   .kenburns { animation: none; }
 }
+
+/* Hero entrance: text slides up, reels rise in one after another */
+@keyframes hero-text {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-text {
+  animation: hero-text 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 1.2s;
+}
+.bg-paper .hero-text { animation-delay: 0s; }
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(8%); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise {
+  animation: hero-rise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-in 0.6s ease-out both; }
+
+/* Endless text ticker */
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+.ticker { animation: ticker 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text, .hero-rise, .fade-in, .ticker { animation: none; }
+}

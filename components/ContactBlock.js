@@ -6,11 +6,10 @@ import { site } from "@/data/site";
 // Dark photo band with the three contact actions, as in the reference.
 export default function ContactBlock() {
   const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello Olawale Decorations, I'd like a quote.")}` : null;
-  const primary = wa ?? (site.email ? `mailto:${site.email}?subject=Quote%20request` : site.socials.tiktok);
 
   return (
-    <section id="contact" className="relative overflow-hidden py-28 text-white sm:py-40">
-      <Image src="/images/living-hall-1.webp" alt="" fill sizes="100vw" className="object-cover" />
+    <section id="contact-band" className="relative overflow-hidden py-28 text-white sm:py-40">
+      <Image src="/images/living-hall-4.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-br from-ink/85 via-indigo/65 to-rose/45" />
       <div className="container-x relative grid gap-14 lg:grid-cols-2 lg:items-end">
         <div className="js-slideup">
@@ -21,10 +20,10 @@ export default function ContactBlock() {
           </p>
         </div>
         <div className="js-slideup flex flex-col gap-4">
-          <Link href={primary} target={primary.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="btn btn-light h-20 px-8 text-base">
+          <Link href="/contact" className="btn btn-light h-20 px-8 text-base">
             Book a site visit <Arrow />
           </Link>
-          <Link href={primary} target={primary.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="btn h-20 border-white bg-white px-8 text-base text-ink hover:border-rose-light hover:bg-rose-light hover:text-ink">
+          <Link href={wa ?? "/contact#form"} target={wa ? "_blank" : undefined} rel="noreferrer" className="btn h-20 border-white bg-white px-8 text-base text-ink hover:border-rose-light hover:bg-rose-light hover:text-ink">
             Get a free quote <Arrow />
           </Link>
           {site.phone ? (
