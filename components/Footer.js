@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="mt-10 border-t border-ink/15 pt-6">
             <p className="font-display text-xl text-ink">Abeokuta Studio</p>
             <p className="mt-2 text-sm text-ink-light">{site.address ?? site.city}</p>
-            {site.phone && <p className="mt-1 text-sm text-ink-light">Tel. {site.phone}</p>}
+            {site.phone && <a href={site.phoneHref} className="mt-1 block text-sm text-ink-light hover:text-ink">Tel. {site.phone}</a>}
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address ?? `Abeokuta, Ogun State, Nigeria`)}`}
               target="_blank"
@@ -38,6 +38,7 @@ export default function Footer() {
 
       <div className="container-x mt-20 flex flex-col gap-4 border-t border-ink/15 py-8 text-xs text-ink-light sm:flex-row sm:items-center sm:justify-between">
         <div className="flex gap-6">
+          {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp</a>}
           <a href={site.socials.tiktok} target="_blank" rel="noreferrer" className="hover:text-ink">TikTok</a>
           <Link href="/contact" className="hover:text-ink">Contact</Link>
         </div>

@@ -27,7 +27,7 @@ export default function ContactBlock() {
             Get a free quote <Arrow />
           </Link>
           {site.phone ? (
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-2 flex items-center justify-center gap-4 font-en text-3xl tracking-[0.08em]">
+            <a href={site.phoneHref} className="mt-2 flex items-center justify-center gap-4 font-en text-3xl tracking-[0.08em]">
               {site.phone}
             </a>
           ) : (

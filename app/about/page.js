@@ -129,7 +129,7 @@ export default function AboutPage() {
               <p className="mt-3 font-display text-3xl text-ink">Abeokuta Studio</p>
               <dl className="mt-8 space-y-3 text-sm">
                 <div className="flex gap-6"><dt className="w-20 shrink-0 text-muted">Address</dt><dd className="text-ink">{site.address ?? site.city}</dd></div>
-                {site.phone && <div className="flex gap-6"><dt className="w-20 shrink-0 text-muted">Tel</dt><dd className="text-ink">{site.phone}</dd></div>}
+                {site.phone && <div className="flex gap-6"><dt className="w-20 shrink-0 text-muted">Tel</dt><dd className="text-ink"><a href={site.phoneHref} className="hover:text-rose">{site.phone}</a></dd></div>}
                 {site.hours && <div className="flex gap-6"><dt className="w-20 shrink-0 text-muted">Hours</dt><dd className="text-ink">{site.hours}</dd></div>}
                 <div className="flex gap-6"><dt className="w-20 shrink-0 text-muted">Area</dt><dd className="text-ink">Ogun State and across Nigeria</dd></div>
               </dl>

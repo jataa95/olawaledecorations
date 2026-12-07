@@ -11,8 +11,8 @@ export const metadata = {
 
 export default function ContactPage() {
   const channels = [
-    site.phone && { label: "Phone", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
-    site.whatsapp && { label: "WhatsApp", value: `+${site.whatsapp}`, href: `https://wa.me/${site.whatsapp}` },
+    site.phone && { label: "Phone", value: site.phone, href: site.phoneHref },
+    site.whatsapp && { label: "WhatsApp", value: "Chat with us", href: `https://wa.me/${site.whatsapp}` },
     site.email && { label: "Email", value: site.email, href: `mailto:${site.email}` },
     { label: "TikTok", value: "@olawale_konceptz", href: site.socials.tiktok },
     site.socials.instagram && { label: "Instagram", value: "Instagram", href: site.socials.instagram },

@@ -8,8 +8,9 @@ export const site = {
   city: "Abeokuta, Ogun State",
   address: null, // full street address from the business card
   hours: null, // e.g. "Mon–Sat 9:00–18:00"
-  phone: null, // e.g. "+234 800 000 0000"
-  whatsapp: null, // digits only, e.g. "2348000000000"
+  phone: "0706 809 8490",
+  phoneHref: "tel:+2347068098490",
+  whatsapp: "2347068098490", // digits only, international format
   email: null,
   socials: {
     tiktok: "https://www.tiktok.com/@olawale_konceptz",

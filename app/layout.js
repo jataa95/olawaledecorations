@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import Reveal from "@/components/Reveal";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 import OjdznCredit from "../components/OjdznCredit";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <OjdznCredit from="olawaledecorations" />
+        <WhatsAppButton />
         <Reveal />
       </body>
     </html>
