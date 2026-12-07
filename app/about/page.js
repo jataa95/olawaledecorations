@@ -37,7 +37,7 @@ export default function AboutPage() {
           <p className="order-2 font-label text-[13px] font-bold uppercase leading-snug lg:order-1">Based in<br />({site.city})</p>
           <GrowMedia from={0.62} className="order-1 col-span-2 lg:order-2 lg:col-span-1">
             <div className="relative aspect-[16/10] bg-coal">
-              <Image src="/images/living-hall-1.webp" alt="A finished hall with layered POP ceiling, mirror wall and marble floor" fill preload sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[center_35%]" />
+              <Image src="/images/marble-hall-tv.webp" alt="Marble hall with a panelled TV wall, gold LED coves and a crystal chandelier" fill preload sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[center_35%]" />
             </div>
           </GrowMedia>
           <p className="order-3 text-right font-label text-[13px] font-bold uppercase leading-snug">Registered<br />(RC {site.rcNumber})</p>

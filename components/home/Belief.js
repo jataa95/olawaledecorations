@@ -7,10 +7,10 @@ import useProgress from "../useProgress";
 // Pinned statement. Four photos start stacked and tilted in the middle, then
 // drift to the corners while the sentence fills in word by word.
 const pics = [
-  { src: "/images/stepped-ceiling.webp", x: -1, y: -1, r: -14 },
-  { src: "/images/track-lights-1.webp", x: 1, y: -1, r: 12 },
-  { src: "/images/mirror-wall-1.webp", x: -1, y: 1, r: 10 },
-  { src: "/images/living-hall-4.webp", x: 1, y: 1, r: -9 },
+  { src: "/images/chandelier-cove.webp", x: -1, y: -1, r: -14 },
+  { src: "/images/living-track-lights.webp", x: 1, y: -1, r: 12 },
+  { src: "/images/fluted-wall.webp", x: -1, y: 1, r: 10 },
+  { src: "/images/kitchen-island.webp", x: 1, y: 1, r: -9 },
 ];
 const words = "We believe every room deserves a ceiling worth looking up at.".split(" ");
 const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -23,7 +23,7 @@ export default function Belief() {
   const fill = clamp((p - 0.25) / 0.6);
 
   return (
-    <section ref={ref} className="relative h-[240svh] bg-paper">
+    <section id="intro" ref={ref} className="relative h-[240svh] bg-paper">
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
         {pics.map((c, i) => (
           <div

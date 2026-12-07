@@ -13,12 +13,12 @@ export function LogoMark({ className = "", mono = false }) {
   );
 }
 
-// Mark plus "Olawale" wordmark. `mono` draws the mark in the current text colour.
+// Mark plus "Olawale Decorations" wordmark. `mono` draws the mark in the current text colour.
 export default function Logo({ mono = false, className = "" }) {
   return (
     <span className={`flex items-center gap-2 ${className}`}>
       <LogoMark className="h-[22px] w-auto" mono={mono} />
-      <span className="text-[22px] font-semibold tracking-[-0.02em]">Olawale</span>
+      <span className="text-[22px] font-semibold tracking-[-0.02em]">Olawale <span className="font-normal opacity-70">Decorations</span></span>
     </span>
   );
 }

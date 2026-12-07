@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Button } from "../ui";
 import { site } from "@/data/site";
 
-const pics = ["/images/living-hall-1.webp", "/images/track-lights-3.webp", "/images/mirror-wall-2.webp", "/images/living-hall-5.webp"];
+const pics = ["/images/marble-hall-chandelier.webp", "/images/stair-chandelier.webp", "/images/hotel-desk.webp", "/images/facade-night.webp"];
 
 // Closing call to action on a dark band with a row of photos.
 export default function HomeCta() {

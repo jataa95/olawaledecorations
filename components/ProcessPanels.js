@@ -6,7 +6,7 @@ import { process } from "@/data/site";
 
 const extra = [
   { img: "/projects/od-43.webp", more: "We come to the site, measure every room, check the ceiling height and the light, and ask how you actually use the space." },
-  { img: "/projects/od-25.webp", more: "You get a ceiling and lighting plan, the finishes, and one clear quote with a timeline. Nothing starts until you agree." },
+  { img: "/projects/od-54.webp", more: "You get a ceiling and lighting plan, the finishes, and one clear quote with a timeline. Nothing starts until you agree." },
   { img: "/projects/od-38.webp", more: "Our own crew sets out, fixes the POP, runs the wiring, fits the lights and finishes the walls, room by room." },
   { img: "/projects/od-30.webp", more: "We clean up, test every light and switch with you, and walk you through the finished rooms." },
 ];
