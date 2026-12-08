@@ -4,6 +4,7 @@ import { useCallback, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { site, waLink } from "@/data/site";
 
 // Full-screen viewer for photos ({src}) and project reels ({id}).
 export default function MediaLightbox({ items, index, setIndex }) {
@@ -54,6 +55,7 @@ export default function MediaLightbox({ items, index, setIndex }) {
           ) : (
             m.caption && <p className="mt-1 truncate text-[12px] text-white/60">{m.caption}</p>
           )}
+          <a href={waLink(`Hello ${site.shortName}, I saw "${m.title}" on your website and I'd like something similar.`)} target="_blank" rel="noreferrer" className="mt-2 block text-[12px] font-semibold text-accent hover:text-white">Want this? Ask us on WhatsApp</a>
         </div>
         <button type="button" onClick={() => step(1)} aria-label="Next" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white hover:text-ink"><ArrowRight size={16} /></button>
       </div>

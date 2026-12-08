@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import LoopVideo from "@/components/LoopVideo";
 import ProjectCard from "@/components/ProjectCard";
-import { Button } from "@/components/ui";
-import { projects, services, categoryLabel } from "@/data/site";
+import { projects, services, categoryLabel, site, waLink } from "@/data/site";
 
 // Which service explains each kind of project.
 const serviceFor = { ceilings: "ceilings", living: "interiors", stairs: "lighting", joinery: "kitchens", exteriors: "exteriors", commercial: "interiors", onsite: "interiors" };
@@ -93,10 +92,18 @@ export default async function ProjectPage({ params }) {
               <Link href={`/services#${service.id}`} className="mt-4 inline-block font-label text-[13px] font-semibold text-accent hover:underline">{service.title} →</Link>
             </div>
           )}
-          <div className="rv">
-            <h2 className="text-[1.6rem] font-medium">Want something like this?</h2>
-            <p className="mt-3 text-[16px] text-stone">Send us a photo of your room or book a site visit. We measure, design and send a clear quote before any work starts.</p>
-            <div className="mt-6"><Button href="/contact">Start your project</Button></div>
+          <div className="rv bg-coal p-7 text-white sm:p-9 md:col-span-2 md:flex md:items-end md:justify-between md:gap-10">
+            <div>
+              <p className="font-label text-[12px] font-semibold uppercase tracking-[0.08em] text-sand">(Want something like this?)</p>
+              <h2 className="mt-3 max-w-[22ch] text-[clamp(1.7rem,2.8vw,2.4rem)] font-semibold leading-[1.08] tracking-[-0.03em]">We can build a {p.title.toLowerCase()} for your space.</h2>
+              <p className="mt-3 max-w-[34rem] text-[16px] text-white/70">Send us a photo of your room. We visit, measure and send a clear written quote before any work starts.</p>
+            </div>
+            <div className="mt-7 flex shrink-0 flex-wrap gap-3 md:mt-0">
+              <a href={waLink(`Hello ${site.shortName}, I saw "${p.title}" on your website and I'd like something similar.`)} target="_blank" rel="noreferrer" className="btn">
+                Ask about this project <ArrowRight size={15} />
+              </a>
+              <a href={site.phoneHref} className="inline-flex items-center border border-white/30 px-5 py-3 font-label text-[14px] font-semibold transition-colors hover:bg-white hover:text-ink">Call {site.phone}</a>
+            </div>
           </div>
         </div>
       </section>

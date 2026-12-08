@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import OjdznCredit from "@/components/OjdznCredit";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-archivo" });
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <OjdznCredit from="olawaledecorations" />
+        <WhatsAppFloat />
       </body>
     </html>
   );

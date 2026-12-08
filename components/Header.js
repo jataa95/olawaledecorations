@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
-import { nav, site } from "@/data/site";
+import { nav, site, waLink } from "@/data/site";
 
 // Fixed bar. On the home page it sits on the hero video in white, then turns
 // solid once the hero has scrolled away. Phones get a square menu button.
@@ -55,6 +55,14 @@ export default function Header() {
               </Link>
             );
           })}
+          <a
+            href={waLink(`Hello ${site.shortName}, I'd like to book a site visit.`)}
+            target="_blank"
+            rel="noreferrer"
+            className={`ml-2 hidden items-center gap-2 px-4 lg:inline-flex py-2.5 font-label text-[14px] font-semibold transition-colors ${clear ? "bg-white text-ink hover:bg-accent hover:text-white" : "bg-accent text-white hover:bg-accent-dark"}`}
+          >
+            Book a site visit <ArrowRight size={14} />
+          </a>
         </nav>
 
         <button
@@ -81,8 +89,8 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="btn mt-8 w-full justify-center">
-            WhatsApp us <ArrowRight size={15} />
+          <a href={waLink(`Hello ${site.shortName}, I'd like to book a site visit.`)} target="_blank" rel="noreferrer" className="btn mt-8 w-full justify-center">
+            Book a site visit on WhatsApp <ArrowRight size={15} />
           </a>
           <a href={site.phoneHref} className="mt-4 block text-center text-[15px] font-semibold text-umber">{site.phone}</a>
         </div>

@@ -4,7 +4,7 @@ import LoopVideo from "@/components/LoopVideo";
 import ProcessPanels from "@/components/ProcessPanels";
 import Faq from "@/components/Faq";
 import { Button, Eyebrow, SectionHead } from "@/components/ui";
-import { process, projects, services, site } from "@/data/site";
+import { process, projects, services, site, waLink } from "@/data/site";
 
 export const metadata = {
   title: "Services",
@@ -84,7 +84,7 @@ export default function ServicesPage() {
                   <h3 className="text-[clamp(1.6rem,2.4vw,2.1rem)] font-bold uppercase leading-[1.1]">{s.title}</h3>
                   <div>
                     <p className="text-[16px] text-stone">{s.long}</p>
-                    <Link href="/contact" className="mt-5 inline-block font-label text-[13px] font-semibold text-accent hover:underline">Enquire about this →</Link>
+                    <a href={waLink(`Hello ${site.shortName}, I'd like a quote for ${s.title.toLowerCase()}.`)} target="_blank" rel="noreferrer" className="mt-5 inline-block font-label text-[13px] font-semibold text-accent hover:underline">Ask for a {s.category.toLowerCase()} quote on WhatsApp →</a>
                   </div>
                   <ul className="space-y-2">
                     {s.points.map((pt) => (

@@ -421,3 +421,7 @@ export const works = [
   { src: "/images/track-lights-2.webp", title: "Linear light layout", caption: "Track and linear lights drawn as one composition", alt: "Linear track lighting layout on a ceiling" },
   { src: "/images/team-install.webp", title: "On site", caption: "Our crew fitting a glass panel", alt: "Two crew members fitting a glass panel" },
 ];
+
+// WhatsApp link with a message already typed, so a visitor only has to press send.
+export const waLink = (text) =>
+  `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
