@@ -7,7 +7,6 @@ import Sectors from "@/components/home/Sectors";
 import ServiceList from "@/components/home/ServiceList";
 import Showreel from "@/components/home/Showreel";
 import Principles from "@/components/home/Principles";
-import SiteReels from "@/components/home/SiteReels";
 import HomeCta from "@/components/home/HomeCta";
 import ProcessPanels from "@/components/ProcessPanels";
 import Faq from "@/components/Faq";
@@ -31,7 +30,6 @@ export default function Home() {
         </div>
       </section>
       <Principles />
-      <SiteReels />
       <Faq />
       <HomeCta />
     </>

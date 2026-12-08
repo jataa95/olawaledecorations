@@ -11,7 +11,7 @@ All content (business details, services, projects, photos, FAQ) lives in `data/s
 
 ## Pages
 
-- `/` landing page: preloader and video hero, pinned statement, about and trust cards, featured project, where we work, latest projects, services list, chaptered showreel, process panels, principles, site reels, FAQ, call to action
+- `/` landing page: preloader and video hero, pinned statement, about and trust cards, featured project, where we work, latest projects, services list, chaptered showreel, process panels, principles, FAQ, call to action
 - `/work` all projects (video and photo), filterable (`?c=ceilings`, `living`, `stairs`, `joinery`, `exteriors`, `commercial`, `onsite`)
 - `/work/[slug]` one page per project: full clip, specs, overview, related projects
 - `/services` the six services, what each includes, the process and the FAQ

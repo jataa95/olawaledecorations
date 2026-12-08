@@ -69,7 +69,7 @@ export const services = [
     text: "Layered POP ceilings, coves and custom curves designed around the room.",
     long: "The ceiling is the biggest surface in most rooms, and the one people notice last. We design it first: stepped and layered POP, rounded coves, floating panels and clean shadow lines, all drawn around the room's proportions and where the furniture will sit.",
     points: ["Stepped, layered and curved POP", "Floating panels and shadow gaps", "Double-height and stairwell ceilings", "Repairs and re-finishing"],
-    image: "/images/marble-hall-ceiling.webp",
+    image: "/photos/ceiling-stepped-frames.webp",
     video: "od-26",
   },
   {
@@ -80,7 +80,7 @@ export const services = [
     text: "Track, cove, linear LED and accent lighting, planned with the ceiling.",
     long: "Light is designed together with the ceiling, never added at the end. Magnetic track systems, linear light lines, warm LED coves, downlights and colour-changing accents are laid out on one plan and wired by our own crew.",
     points: ["Magnetic track & spot lighting", "Linear light lines and LED coves", "RGB and accent strips", "Chandeliers sourced and mounted"],
-    image: "/images/living-track-lights.webp",
+    image: "/photos/track-light-living.webp",
     video: "od-30",
   },
   {
@@ -91,7 +91,7 @@ export const services = [
     text: "TV walls, fluted panels, mirror walls and wall mouldings.",
     long: "Feature walls give a room its focal point. We build panelled and fluted TV walls, lit display niches, framed mirror walls and classic mouldings, finished to sit flush with the ceiling and lighting around them.",
     points: ["TV walls and fluted panels", "Framed mirror and glass walls", "Wall mouldings and wainscoting", "Lit display shelving"],
-    image: "/images/fluted-wall.webp",
+    image: "/photos/tv-wall-fluted.webp",
     video: "od-42",
   },
   {
@@ -102,7 +102,7 @@ export const services = [
     text: "Fitted kitchens, built-in wardrobes and storage, made to measure.",
     long: "Fitted kitchens with under-cabinet lighting, full-height gloss wardrobes, bedroom headboard walls and open shelving, measured on site, set out with laser levels and installed by the same team that did the ceiling.",
     points: ["Fitted kitchens and worktops", "Built-in wardrobes and shelving", "Upholstered headboard walls", "Under-cabinet and shelf lighting"],
-    image: "/images/kitchen-island.webp",
+    image: "/photos/kitchen-plinth.webp",
     video: "od-46",
   },
   {
@@ -113,7 +113,7 @@ export const services = [
     text: "Homes, offices and retail spaces, from bare walls to move-in ready.",
     long: "For new builds and full renovations we take the whole interior: ceilings, lighting, walls, painting, stair finishes and joinery, coordinated as one job so you deal with one team and one schedule.",
     points: ["New-build homes and duplexes", "Offices and showrooms", "Boutiques and retail", "Spray painting and finishing"],
-    image: "/images/hotel-entrance.webp",
+    image: "/photos/duplex-living.webp",
     video: "od-45",
   },
   {

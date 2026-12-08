@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import LoopVideo from "../LoopVideo";
+import Image from "next/image";
 import { SectionHead } from "../ui";
 import { services } from "@/data/site";
 
-// Big service names on the right; hovering one swaps the clip on the left.
+// Big service names on the right; hovering one swaps the picture on the left.
 export default function ServiceList() {
   const [a, setA] = useState(0);
   return (
@@ -18,7 +18,7 @@ export default function ServiceList() {
             <div className="relative aspect-[4/5] w-full max-w-[300px] overflow-hidden bg-coal">
               {services.map((s, i) => (
                 <div key={s.id} className={`absolute inset-0 transition-opacity duration-700 ${a === i ? "opacity-100" : "opacity-0"}`}>
-                  <LoopVideo id={s.video} />
+                  <Image src={s.image.replace("/photos/", "/photos/sm/")} alt={s.title} fill sizes="300px" className="object-cover" />
                 </div>
               ))}
             </div>
