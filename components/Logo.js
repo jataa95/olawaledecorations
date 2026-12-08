@@ -6,13 +6,13 @@ import { useId } from "react";
 export function LogoMark({ className = "", mono = false }) {
   const id = useId().replace(/:/g, "");
   const blue = mono ? "currentColor" : "#3a46a5";
-  const red = mono ? "currentColor" : "#d6483e";
+  const red = mono ? "currentColor" : "#d9532b";
   const navy = mono ? "currentColor" : "#2a3172";
-  const wine = mono ? "currentColor" : "#8e3237";
+  const wine = mono ? "currentColor" : "#a3401f";
   return (
     <svg viewBox="405 247 220 95" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}l`} x1="452" y1="278" x2="430" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={mono ? "currentColor" : "#8a3036"} /><stop offset=".55" stopColor={red} /></linearGradient>
+        <linearGradient id={`${id}l`} x1="452" y1="278" x2="430" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={mono ? "currentColor" : "#9c3c1e"} /><stop offset=".55" stopColor={red} /></linearGradient>
         <linearGradient id={`${id}r`} x1="588" y1="290" x2="606" y2="320" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={mono ? "currentColor" : "#283070"} /><stop offset="1" stopColor={blue} /></linearGradient>
         <linearGradient id={`${id}s`} x1="0" y1="270" x2="0" y2="336" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={navy} /><stop offset=".35" stopColor={navy} stopOpacity=".85" /><stop offset="1" stopColor={navy} stopOpacity="0" /></linearGradient>
         <mask id={`${id}m`} maskUnits="userSpaceOnUse" x="405" y="247" width="220" height="95">
