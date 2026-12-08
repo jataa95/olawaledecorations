@@ -4,7 +4,7 @@ import { projects } from "@/data/site";
 
 export const metadata = {
   title: "Work",
-  description: "Ceilings, lighting, feature walls, kitchens, facades and fit-outs by Olawale Decorations Ltd., each filmed on site.",
+  description: "Ceilings, lighting, feature walls, kitchens, facades and fit-outs for homes, restaurants, lounges, hotels and shops by Olawale Decorations Ltd.",
 };
 
 export default function WorkPage() {
@@ -15,7 +15,7 @@ export default function WorkPage() {
         <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h1 className="fade-in display">Our projects</h1>
           <p className="fade-in max-w-[20rem] text-[16px] font-medium text-sand lg:pb-3" style={{ animationDelay: ".15s" }}>
-            {projects.length} homes, halls, kitchens, facades and shops, each filmed on site by the crew who built it.
+            {projects.length} homes, kitchens, restaurants, lounges, hotels and shops, each filmed or photographed on site by the crew who built it.
           </p>
         </div>
         <div className="mt-12">

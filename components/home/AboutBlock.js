@@ -10,15 +10,15 @@ const proof = [
     text: "Incorporated with the Corporate Affairs Commission. You sign with a business that answers for its work.",
   },
   {
-    k: "Hotels to homes",
+    k: "Homes to hospitality",
     title: "Trusted with working spaces",
-    text: "A hotel reception and lounge, family duplexes, kitchens and stairwells, all finished by the same crew.",
-    img: "/images/hotel-desk.webp",
+    text: "A hotel reception, a restaurant, a rooftop bar, a gym and a shoe store, alongside family duplexes and kitchens.",
+    img: "/photos/sm/arches-lounge.webp",
   },
   {
     k: "100% real",
     title: "Only our own work",
-    text: "Every photo and clip on this site was filmed on our sites. No stock images, no 3D renders.",
+    text: "Every photo and clip on this site was taken on our own sites. No stock images, no 3D renders.",
   },
   {
     k: "One crew",
@@ -47,7 +47,7 @@ export default function AboutBlock() {
         <div className="marquee flex w-max gap-3" style={{ "--speed": "70s" }}>
           {strip.map((w, i) => (
             <div key={i} className="relative h-[clamp(220px,22vw,300px)] w-[clamp(170px,17vw,240px)] shrink-0 overflow-hidden bg-beige">
-              <Image src={w.src} alt={i < works.length ? w.alt : ""} fill sizes="240px" className="object-cover" />
+              <Image src={w.thumb ?? w.src} alt={i < works.length ? w.alt : ""} fill sizes="240px" className="object-cover" />
             </div>
           ))}
         </div>

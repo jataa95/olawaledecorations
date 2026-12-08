@@ -2,6 +2,8 @@ import Hero from "@/components/home/Hero";
 import Belief from "@/components/home/Belief";
 import AboutBlock from "@/components/home/AboutBlock";
 import LatestProjects from "@/components/home/LatestProjects";
+import FeaturedProject from "@/components/home/FeaturedProject";
+import Sectors from "@/components/home/Sectors";
 import ServiceList from "@/components/home/ServiceList";
 import Showreel from "@/components/home/Showreel";
 import Principles from "@/components/home/Principles";
@@ -17,6 +19,8 @@ export default function Home() {
       <Hero />
       <Belief />
       <AboutBlock />
+      <FeaturedProject />
+      <Sectors />
       <LatestProjects />
       <ServiceList />
       <Showreel />

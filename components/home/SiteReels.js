@@ -5,7 +5,7 @@ import { projects, site } from "@/data/site";
 
 // Three behind-the-scenes clips from site, in dark cards.
 export default function SiteReels() {
-  const reels = projects.filter((p) => p.category === "onsite").slice(0, 3);
+  const reels = projects.filter((p) => p.category === "onsite" && !p.photoOnly).slice(0, 3);
   return (
     <section className="bg-black py-24 text-white sm:py-32">
       <div className="wrap">

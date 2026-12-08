@@ -1,16 +1,22 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import LoopVideo from "./LoopVideo";
-import { categoryLabel } from "@/data/site";
+import { categoryLabel, projectCover } from "@/data/site";
 
 // Project tile. "plain": media with a caption line under it (home page).
 // "boxed": media sitting on a beige caption box (work index, related).
+// Photo-only projects show their first photo where others play a clip.
 export default function ProjectCard({ p, variant = "boxed", className = "", mediaClass = "h-[clamp(280px,30vw,440px)]" }) {
   return (
     <Link href={`/work/${p.slug}`} className={`group block ${className}`}>
       <div className={`relative overflow-hidden bg-coal ${mediaClass}`}>
         <div className="h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04]">
-          <LoopVideo id={p.id} />
+          {p.photoOnly ? (
+            <Image src={projectCover(p, true)} alt={p.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          ) : (
+            <LoopVideo id={p.id} />
+          )}
         </div>
         <span className="absolute bottom-3 left-3 inline-flex translate-y-2 items-center gap-1.5 bg-paper px-3 py-2 font-label text-[12px] font-semibold text-accent opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           See project details <ArrowRight size={13} />

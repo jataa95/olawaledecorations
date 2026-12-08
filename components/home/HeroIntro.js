@@ -81,7 +81,7 @@ export default function HeroIntro() {
           <div className="flex items-end justify-between gap-6">
             <p ref={count} className="text-[clamp(4.5rem,13vw,11rem)] font-semibold leading-[0.8] tracking-[-0.05em] tabular-nums">000</p>
             <p className="pb-2 text-right font-label text-[12px] font-semibold uppercase leading-[1.6] tracking-[0.16em] text-white/70">
-              Ceilings &middot; Lighting &middot; Walls<br />{site.city}
+              {site.slogan}<br />{site.city}
             </p>
           </div>
           <div className="mt-6 h-px w-full bg-white/15">

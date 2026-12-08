@@ -4,6 +4,7 @@ export const site = {
   name: "Olawale Decorations Ltd.",
   shortName: "Olawale Decorations",
   tagline: "Interior & Exterior Designing",
+  slogan: "You build, we beautify.",
   rcNumber: "2012982",
   city: "Lagos, Nigeria",
   address: null, // full street address from the business card
@@ -143,6 +144,107 @@ export const projectCategories = [
 
 const projectList = [
   {
+    id: "od-60",
+    category: "living",
+    type: "Residential",
+    title: "White duplex, finished top to bottom",
+    text: "A full interior for a white duplex: an S-shaped cove ceiling over the living room, crystal chandeliers in the entrance and stairwell, gold linear lights, a glass-railed staircase, lit display cabinets, and a blue-lit bedroom with a fireplace wall.",
+    tags: ["Full interior", "Cove ceilings", "Chandeliers", "Staircase"],
+    photos: ["duplex-s-ceiling", "duplex-living", "duplex-pendants"],
+  },
+  {
+    id: "ph-arches",
+    photoOnly: true,
+    category: "commercial",
+    type: "Commercial",
+    title: "Restaurant with backlit arches",
+    text: "A run of arched wall panels with hidden LED backlighting and floral relief work, set behind booth seating and marble-top tables. Shown in warm gold and in clean white light.",
+    tags: ["Hospitality", "Feature wall", "Backlighting"],
+    photos: ["arches-lounge", "arches-restaurant"],
+  },
+  {
+    id: "ph-rooftop",
+    photoOnly: true,
+    category: "commercial",
+    type: "Commercial",
+    title: "Rooftop lounge and bar",
+    text: "A rooftop lounge with linear light lines across a dark ceiling, a red feature wall, rattan seating and an open-air bar lit for the evening. Shown finished and while the ceiling lines were going in.",
+    tags: ["Hospitality", "Linear lighting", "Feature wall"],
+    photos: ["rooftop-bar-night", "rooftop-lounge", "rooftop-in-progress"],
+  },
+  {
+    id: "ph-gym",
+    photoOnly: true,
+    category: "commercial",
+    type: "Commercial",
+    title: "Gym with framed light ceiling",
+    text: "A black ceiling drawn with rectangular light frames and long linear lines, keeping a gym floor evenly lit without a single bulb in sight.",
+    tags: ["Linear lighting", "Black ceiling"],
+    photos: ["gym-ceiling"],
+  },
+  {
+    id: "ph-shoes",
+    photoOnly: true,
+    category: "commercial",
+    type: "Commercial",
+    title: "Shoe store display wall",
+    text: "A white display wall with rows of lit shoe shelves, a black-framed rail system and a marble-look floor, built so the product does the talking.",
+    tags: ["Retail", "Display wall", "Shelf lighting"],
+    photos: ["shoe-wall"],
+  },
+  {
+    id: "ph-corridor",
+    photoOnly: true,
+    category: "stairs",
+    type: "Interior",
+    title: "Glass corridor with cove lines",
+    text: "A long corridor lined with black-framed glass, warm cove lines running the full length of the ceiling and a white marble-look floor.",
+    tags: ["Cove lighting", "Corridor"],
+    photos: ["glass-corridor"],
+  },
+  {
+    id: "ph-kitchens",
+    photoOnly: true,
+    category: "joinery",
+    type: "Residential",
+    title: "Kitchens lit from the plinth",
+    text: "Two fitted kitchens with LED strips under the plinths and wall units, gloss doors and a stepped light frame in the ceiling. One is shown still in its protective film.",
+    tags: ["Fitted kitchen", "Plinth lighting", "Ceiling frame"],
+    photos: ["kitchen-plinth", "kitchen-wrapped"],
+  },
+  {
+    id: "ph-track",
+    photoOnly: true,
+    category: "ceilings",
+    type: "Residential",
+    title: "Living room with track lighting",
+    text: "Black magnetic track lights drawn across a white ceiling in long angled runs, over a TV wall with a lit plinth.",
+    tags: ["Track lighting", "TV wall"],
+    photos: ["track-light-living"],
+    featured: true,
+  },
+  {
+    id: "ph-hall",
+    photoOnly: true,
+    category: "stairs",
+    type: "Residential",
+    title: "Hallway with twin light lines",
+    text: "Two recessed light lines and a row of downlights carry the eye down a white hallway, past a large framed print.",
+    tags: ["Linear lighting", "Hallway"],
+    photos: ["hall-light-lines", "hall-light-lines-2"],
+  },
+  {
+    id: "ph-dressing",
+    photoOnly: true,
+    category: "joinery",
+    type: "Residential",
+    title: "Dressing room with lit shelves",
+    text: "Dark timber wardrobes with glass doors and lit shelving, under a gold cove ceiling and beside full-length curtains.",
+    tags: ["Wardrobes", "Shelf lighting", "Cove ceiling"],
+    photos: ["dressing-room"],
+    featured: true,
+  },
+  {
     id: "od-45",
     category: "living",
     type: "Residential",
@@ -167,7 +269,6 @@ const projectList = [
     title: "Hotel reception and lounge",
     text: "A glass-fronted entrance into a reception with a marble-look desk and backlit sign, crystal chandeliers, cove lighting and framed art along the walls.",
     tags: ["Hospitality", "Reception desk", "Cove lighting"],
-    featured: true,
   },
   {
     id: "od-50",
@@ -176,7 +277,7 @@ const projectList = [
     title: "Duplex with a pool deck",
     text: "A two-storey duplex in crisp white render with stone-clad pillars and black glass balconies, set around a tiled pool and red-and-charcoal stamped concrete.",
     tags: ["Exterior finishing", "Stone cladding", "Pool deck"],
-    featured: true,
+    
   },
   {
     id: "od-42",
@@ -185,6 +286,7 @@ const projectList = [
     title: "Fluted wall and crystal chandelier",
     text: "A crystal chandelier hung between warm LED cove lines, a full-height black fluted wall, frameless glass doors and a lit display unit going in beside the TV panel.",
     tags: ["TV wall", "Display shelves", "Fluted panels"],
+    
     featured: true,
   },
   {
@@ -194,6 +296,7 @@ const projectList = [
     title: "Duplex facade, lit for the night",
     text: "A three-storey duplex with vertical light slots, warm wall washers and blue accent lines. Designed so the building looks as finished at 9pm as it does at noon.",
     tags: ["Facade lighting", "Exterior finishing"],
+    
     featured: true,
   },
   {
@@ -420,8 +523,25 @@ export const works = [
   { src: "/images/mirror-wall-2.webp", title: "Mirror panel wall", caption: "Black-framed mirror wall reflecting the lit ceiling", alt: "Black-framed mirror panel wall reflecting a lit ceiling" },
   { src: "/images/track-lights-2.webp", title: "Linear light layout", caption: "Track and linear lights drawn as one composition", alt: "Linear track lighting layout on a ceiling" },
   { src: "/images/team-install.webp", title: "On site", caption: "Our crew fitting a glass panel", alt: "Two crew members fitting a glass panel" },
+  { src: "/photos/ceiling-stepped-frames.webp", thumb: "/photos/sm/ceiling-stepped-frames.webp", title: "Stepped light frames", caption: "Three lit frames stepping across a ceiling", alt: "Ceiling with three stepped rectangular light frames and a white pendant" },
+  { src: "/photos/ceiling-light-lines.webp", thumb: "/photos/sm/ceiling-light-lines.webp", title: "Lines and coves", caption: "Linear lights inside layered coves", alt: "Layered white ceiling with warm coves and linear light lines" },
+  { src: "/photos/ceiling-gold-lines.webp", thumb: "/photos/sm/ceiling-gold-lines.webp", title: "Gold diagonal lines", caption: "Warm light lines crossing a grey ceiling", alt: "Grey ceiling crossed by warm diagonal light lines" },
+  { src: "/photos/ceiling-blue-room.webp", thumb: "/photos/sm/ceiling-blue-room.webp", title: "Blue room ceiling", caption: "Nested squares of warm light in a blue room", alt: "Nested square cove ceiling lit warm inside a blue-lit room" },
+  { src: "/photos/ceiling-rounded-track.webp", thumb: "/photos/sm/ceiling-rounded-track.webp", title: "Rounded frame with track lights", caption: "A soft-cornered light frame around track lights", alt: "Rounded rectangular light frame around black track lights and a cluster pendant" },
+  { src: "/photos/living-blue-cove.webp", thumb: "/photos/sm/living-blue-cove.webp", title: "Living room with blue cove", caption: "A blue-lit ceiling recess and a crystal chandelier", alt: "Living room with a blue-lit ceiling recess, crystal chandelier and gold sofas" },
+  { src: "/photos/stair-hall-pink.webp", thumb: "/photos/sm/stair-hall-pink.webp", title: "Stair hall", caption: "Light lines and a pink accent over the landing", alt: "White stair hall with linear lights and a pink accent line" },
+  { src: "/photos/tv-wall-fluted.webp", thumb: "/photos/sm/tv-wall-fluted.webp", title: "Fluted TV wall", caption: "Black fluting, a white TV frame and lit display cases", alt: "Black fluted TV wall with a white TV frame and lit glass display cases" },
+  { src: "/photos/living-tv-chandelier.webp", thumb: "/photos/sm/living-tv-chandelier.webp", title: "TV wall and chandelier", caption: "A lit TV wall under a crystal chandelier", alt: "Living room with a lit TV wall, crystal chandelier and wrapped sofas" },
+  { src: "/photos/duplex-exterior-grey.webp", thumb: "/photos/sm/duplex-exterior-grey.webp", title: "Duplex exterior", caption: "Grey cladding, an orange feature wall and relief panels", alt: "Duplex exterior with grey cladding, an orange feature wall and leaf relief panels" },
+  { src: "/photos/crew-ceiling.webp", thumb: "/photos/sm/crew-ceiling.webp", title: "Crew on site", caption: "The team under a finished linear-light ceiling", alt: "Crew members in orange vests under a ceiling with linear lights" },
+  { src: "/photos/stone-ceiling-install.webp", thumb: "/photos/sm/stone-ceiling-install.webp", title: "Stone-effect ceiling going up", caption: "A crew member finishing a textured ceiling feature", alt: "Crew member on a ladder finishing a stone-effect ceiling feature with a light line" },
 ];
 
 // WhatsApp link with a message already typed, so a visitor only has to press send.
 export const waLink = (text) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+// Photo paths. Full size for viewers and page heroes, small for cards.
+export const photo = (name, small = false) => `/photos/${small ? "sm/" : ""}${name}.webp`;
+// The still that stands for a project: its first photo, or its clip's poster.
+export const projectCover = (p, small = false) => (p.photoOnly ? photo(p.photos[0], small) : `/projects/${p.id}.webp`);

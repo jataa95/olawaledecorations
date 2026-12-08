@@ -1,9 +1,10 @@
 import HeroIntro from "./HeroIntro";
 import { site } from "@/data/site";
 
-// Video-only hero. One landscape cut for wider screens and a portrait cut for
-// phones; the browser picks the matching <source>. Each file plays forward and
-// then in reverse, so the loop has no jump.
+// Video-only hero, cut from a walkthrough of a finished duplex and slowed to
+// half speed. Wide screens get three portrait panels side by side (1080p, or
+// 720p up to 1100px wide); phones get a single portrait cut. Each file loops
+// seamlessly through crossfades.
 export default function Hero() {
   return (
     <section data-color className="relative h-svh min-h-[560px] overflow-hidden bg-coal">
@@ -21,9 +22,10 @@ export default function Hero() {
         playsInline
         preload="auto"
         data-hero-video
-        aria-label="A finished hall: gold-lit cove ceiling, crystal chandelier and a panelled TV wall"
+        aria-label="Walkthrough of a finished duplex: crystal chandeliers, an S-shaped cove ceiling and gold linear lights"
       >
         <source src="/hero/hero-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)" />
+        <source src="/hero/hero-wide-720.mp4" type="video/mp4" media="(max-width: 1100px)" />
         <source src="/hero/hero-wide.mp4" type="video/mp4" />
       </video>
       </div>

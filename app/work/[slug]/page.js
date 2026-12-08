@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import LoopVideo from "@/components/LoopVideo";
+import Image from "next/image";
 import ProjectCard from "@/components/ProjectCard";
-import { projects, services, categoryLabel, site, waLink } from "@/data/site";
+import PhotoGrid from "@/components/PhotoGrid";
+import { projects, services, categoryLabel, site, waLink, photo, projectCover } from "@/data/site";
 
 // Which service explains each kind of project.
 const serviceFor = { ceilings: "ceilings", living: "interiors", stairs: "lighting", joinery: "kitchens", exteriors: "exteriors", commercial: "interiors", onsite: "interiors" };
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.text, openGraph: { images: [`/projects/${p.id}.webp`] } };
+  return { title: p.title, description: p.text, openGraph: { images: [projectCover(p)] } };
 }
 
 export default async function ProjectPage({ params }) {
@@ -35,7 +37,7 @@ export default async function ProjectPage({ params }) {
     ["Scope", p.tags.slice(0, 2).join(", ")],
     ["Service", service?.category],
     ["Built by", "Our own crew"],
-    ["Footage", "Filmed on site"],
+    ["Media", p.photoOnly ? "Photographed on site" : "Filmed on site"],
   ];
 
   return (
@@ -47,7 +49,14 @@ export default async function ProjectPage({ params }) {
             <p className="fade-in max-w-[19rem] text-[16px] font-medium text-sand lg:pt-3" style={{ animationDelay: ".15s" }}>{p.tags.join(" · ")}</p>
           </div>
 
-          {/* The full clip, framed over a blurred copy of itself */}
+          {/* The full clip, framed over a blurred copy of itself; photo projects
+              show their lead photo the same way. */}
+          {p.photoOnly ? (
+            <div data-color className="fade-in relative mt-10 h-[min(78svh,760px)] overflow-hidden bg-coal" style={{ animationDelay: ".2s" }}>
+              <Image src={photo(p.photos[0], true)} alt="" fill sizes="100vw" className="scale-110 object-cover opacity-50 blur-2xl" />
+              <Image src={photo(p.photos[0])} alt={`${p.title}, photo 1`} fill preload sizes="100vw" className="object-contain" />
+            </div>
+          ) : (
           <div data-color className="fade-in relative mt-10 h-[min(78svh,760px)] overflow-hidden bg-coal" style={{ animationDelay: ".2s" }}>
             <div className="absolute inset-0 scale-110 opacity-50 blur-2xl"><LoopVideo id={p.id} eager /></div>
             <video
@@ -61,6 +70,7 @@ export default async function ProjectPage({ params }) {
               aria-label={`${p.title}, site footage`}
             />
           </div>
+          )}
 
           <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
             {specs.map(([k, v]) => (
@@ -72,6 +82,15 @@ export default async function ProjectPage({ params }) {
           </dl>
         </div>
       </section>
+
+      {p.photos && (p.photoOnly ? p.photos.length > 1 : true) && (
+        <section className="pt-20 sm:pt-28">
+          <div className="wrap">
+            <p className="rv eyebrow">(Photos)</p>
+            <div className="rv mt-5"><PhotoGrid names={p.photos} title={p.title} /></div>
+          </div>
+        </section>
+      )}
 
       <section className="py-20 sm:py-28">
         <div className="wrap grid gap-x-16 gap-y-12 md:grid-cols-2">

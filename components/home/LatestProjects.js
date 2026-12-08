@@ -4,9 +4,10 @@ import { projects } from "@/data/site";
 
 // Six featured projects in rows that alternate wide / narrow.
 export default function LatestProjects() {
-  const picks = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)].slice(0, 6);
+  const order = ["od-45", "ph-track", "od-51", "ph-dressing", "od-42", "ph-kitchens"];
+  const picks = order.map((id) => projects.find((p) => p.id === id));
   return (
-    <section className="bg-paper pb-24 sm:pb-32">
+    <section className="bg-paper py-24 sm:py-32">
       <div className="wrap">
         <SectionHead eyebrow="Projects" title="Latest projects" action={<Button href="/work">See all projects</Button>} />
         <div className="mt-12 grid gap-x-3 gap-y-10 md:grid-cols-12 lg:gap-x-4">

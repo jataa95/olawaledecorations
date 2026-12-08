@@ -73,6 +73,7 @@ export default function Footer() {
           <p className="mt-5 select-none text-[clamp(2.8rem,10.5vw,9.5rem)] font-semibold leading-[0.88] tracking-[-0.045em]">
             Olawale <span className="text-white/35">Decorations</span>
           </p>
+          <p className="mt-6 font-label text-[13px] font-semibold uppercase tracking-[0.2em] text-sand">{site.slogan}</p>
         </div>
       </div>
 
