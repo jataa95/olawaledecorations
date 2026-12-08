@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { site, waLink } from "@/data/site";
 
-// Full-screen viewer for photos ({src}) and project reels ({id}).
+// Full-screen viewer for photos.
 export default function MediaLightbox({ items, index, setIndex }) {
   const close = useCallback(() => setIndex(null), [setIndex]);
   const step = useCallback((d) => setIndex((i) => (i === null ? i : (i + d + items.length) % items.length)), [items.length, setIndex]);
@@ -40,11 +40,7 @@ export default function MediaLightbox({ items, index, setIndex }) {
         </button>
       </div>
       <div className="relative min-h-0 flex-1 px-4" onClick={(e) => e.target === e.currentTarget && close()}>
-        {m.id ? (
-          <video key={m.id} src={`/projects/${m.id}.mp4`} poster={`/projects/${m.id}.webp`} className="mx-auto h-full max-h-full rounded-[12px] bg-black" controls autoPlay muted loop playsInline />
-        ) : (
-          <Image key={m.src} src={m.src} alt={m.alt ?? m.title} fill sizes="90vw" className="object-contain" />
-        )}
+        <Image key={m.src} src={m.src} alt={m.alt ?? m.title} fill sizes="90vw" className="object-contain" />
       </div>
       <div className="flex items-center justify-between gap-4 p-4 sm:p-6">
         <button type="button" onClick={() => step(-1)} aria-label="Previous" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 hover:bg-white hover:text-ink"><ArrowLeft size={16} /></button>

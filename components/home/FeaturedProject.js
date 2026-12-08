@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
-import LoopVideo from "../LoopVideo";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "../ui";
 import { photo, projects, site, waLink } from "@/data/site";
 
-// Case study of the flagship home: the walkthrough clip beside its photos.
+// Case study of the flagship home: a lead photo beside the rest of the set.
 const p = projects.find((x) => x.id === "od-60");
 
 export default function FeaturedProject() {
@@ -13,11 +12,11 @@ export default function FeaturedProject() {
     <section className="bg-paper pb-24 sm:pb-32">
       <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <Link href={`/work/${p.slug}`} className="rv group relative block aspect-[4/5] overflow-hidden bg-coal lg:aspect-auto lg:min-h-[640px]">
-          <div className="h-full w-full transition-transform duration-[1.2s] group-hover:scale-[1.03]"><LoopVideo id={p.id} /></div>
+          <div className="relative h-full w-full transition-transform duration-[1.2s] group-hover:scale-[1.03]"><Image src={photo(p.photos[0])} alt={p.title} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" /></div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <span className="absolute bottom-5 left-5 inline-flex items-center gap-3 font-label text-[15px] font-semibold text-white">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-accent group-hover:text-white"><Play size={16} className="ml-0.5" /></span>
-            Watch the walkthrough
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-accent group-hover:text-white"><ArrowUpRight size={18} /></span>
+            Step inside
           </span>
         </Link>
 
@@ -30,10 +29,10 @@ export default function FeaturedProject() {
               {p.tags.map((t) => <li key={t} className="border border-line px-3 py-1.5 font-label text-[13px] font-semibold text-umber">{t}</li>)}
             </ul>
           </div>
-          <ul className="grid grid-cols-3 gap-3">
-            {p.photos.map((n, i) => (
+          <ul className="grid grid-cols-2 gap-3">
+            {p.photos.slice(1).map((n, i) => (
               <li key={n} className="rv relative aspect-[3/4] overflow-hidden bg-beige" style={{ transitionDelay: `${i * 0.08}s` }}>
-                <Image src={photo(n, true)} alt={`${p.title}, photo ${i + 1}`} fill sizes="(min-width: 1024px) 18vw, 33vw" className="object-cover" />
+                <Image src={photo(n, true)} alt={`${p.title}, photo ${i + 2}`} fill sizes="(min-width: 1024px) 26vw, 50vw" className="object-cover" />
               </li>
             ))}
           </ul>

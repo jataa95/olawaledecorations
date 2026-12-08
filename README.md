@@ -11,7 +11,7 @@ All content (business details, services, projects, photos, FAQ) lives in `data/s
 
 ## Pages
 
-- `/` landing page: preloader and video hero, pinned statement, about and trust cards, featured project, where we work, latest projects, services list, chaptered showreel, process panels, principles, FAQ, call to action
+- `/` landing page: preloader and video hero, pinned statement, about and trust cards, featured project, where we work, latest projects, services list, chaptered photo reel, process panels, principles, FAQ, call to action
 - `/work` all projects (video and photo), filterable (`?c=ceilings`, `living`, `stairs`, `joinery`, `exteriors`, `commercial`, `onsite`)
 - `/work/[slug]` one page per project: full clip, specs, overview, related projects
 - `/services` the six services, what each includes, the process and the FAQ
@@ -29,7 +29,7 @@ All content (business details, services, projects, photos, FAQ) lives in `data/s
 
 ## Project videos
 
-Project reels live in `public/projects/` as `od-XX.mp4` (full clip, muted), `od-XX-loop.mp4` (6-second preview) and `od-XX.webp` (poster). Titles, categories and descriptions are in `projects` in `data/site.js`. To add one, encode the three files the same way and add an entry.
+Older projects each have one picture in `public/projects/` as `od-XX.webp`; newer ones list their photos from `public/photos/`. Titles, categories and descriptions are in `projects` in `data/site.js`. The hero is the only video on the site.
 
 ## Photo projects
 

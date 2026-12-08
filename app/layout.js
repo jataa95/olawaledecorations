@@ -22,7 +22,7 @@ export const metadata = {
   openGraph: {
     title: "Olawale Decorations Ltd.",
     description: "Interior & exterior design and build: ceilings, lighting, walls, joinery and facades.",
-    images: ["/showreel/showreel.webp"],
+    images: ["/photos/duplex-living.webp"],
   },
 };
 

@@ -59,7 +59,6 @@ export const process = [
 ];
 
 // Service lines, used on the home page and /services.
-// `video` is a short muted loop from /public/projects, `poster` its still.
 export const services = [
   {
     id: "ceilings",
@@ -70,7 +69,6 @@ export const services = [
     long: "The ceiling is the biggest surface in most rooms, and the one people notice last. We design it first: stepped and layered POP, rounded coves, floating panels and clean shadow lines, all drawn around the room's proportions and where the furniture will sit.",
     points: ["Stepped, layered and curved POP", "Floating panels and shadow gaps", "Double-height and stairwell ceilings", "Repairs and re-finishing"],
     image: "/photos/ceiling-stepped-frames.webp",
-    video: "od-26",
   },
   {
     id: "lighting",
@@ -81,7 +79,6 @@ export const services = [
     long: "Light is designed together with the ceiling, never added at the end. Magnetic track systems, linear light lines, warm LED coves, downlights and colour-changing accents are laid out on one plan and wired by our own crew.",
     points: ["Magnetic track & spot lighting", "Linear light lines and LED coves", "RGB and accent strips", "Chandeliers sourced and mounted"],
     image: "/photos/track-light-living.webp",
-    video: "od-30",
   },
   {
     id: "walls",
@@ -92,7 +89,6 @@ export const services = [
     long: "Feature walls give a room its focal point. We build panelled and fluted TV walls, lit display niches, framed mirror walls and classic mouldings, finished to sit flush with the ceiling and lighting around them.",
     points: ["TV walls and fluted panels", "Framed mirror and glass walls", "Wall mouldings and wainscoting", "Lit display shelving"],
     image: "/photos/tv-wall-fluted.webp",
-    video: "od-42",
   },
   {
     id: "kitchens",
@@ -103,7 +99,6 @@ export const services = [
     long: "Fitted kitchens with under-cabinet lighting, full-height gloss wardrobes, bedroom headboard walls and open shelving, measured on site, set out with laser levels and installed by the same team that did the ceiling.",
     points: ["Fitted kitchens and worktops", "Built-in wardrobes and shelving", "Upholstered headboard walls", "Under-cabinet and shelf lighting"],
     image: "/photos/kitchen-plinth.webp",
-    video: "od-46",
   },
   {
     id: "interiors",
@@ -114,7 +109,6 @@ export const services = [
     long: "For new builds and full renovations we take the whole interior: ceilings, lighting, walls, painting, stair finishes and joinery, coordinated as one job so you deal with one team and one schedule.",
     points: ["New-build homes and duplexes", "Offices and showrooms", "Boutiques and retail", "Spray painting and finishing"],
     image: "/photos/duplex-living.webp",
-    video: "od-45",
   },
   {
     id: "exteriors",
@@ -125,12 +119,11 @@ export const services = [
     long: "Stone and brick-effect cladding, rendered facades, columns and architectural lighting that makes a building stand out after dark. The outside gets the same care as the living room.",
     points: ["Stone and tile cladding", "Columns and facade detailing", "Wall washers and light slots", "Gate and forecourt lighting"],
     image: "/projects/od-27.webp",
-    video: "od-27",
   },
 ];
 
 // Video projects for /work. Filter keys match `projectCategories`.
-// Files live in /public/projects: od-XX.mp4 (full, muted), od-XX-loop.mp4 (6s preview), od-XX.webp (poster).
+// Each od-XX project has a still in /public/projects/od-XX.webp; photo projects list /public/photos names.
 export const projectCategories = [
   { key: "all", label: "All" },
   { key: "ceilings", label: "Ceilings & lighting" },
@@ -543,5 +536,5 @@ export const waLink = (text) =>
 
 // Photo paths. Full size for viewers and page heroes, small for cards.
 export const photo = (name, small = false) => `/photos/${small ? "sm/" : ""}${name}.webp`;
-// The still that stands for a project: its first photo, or its clip's poster.
+// The picture that stands for a project: its first photo, or its still.
 export const projectCover = (p, small = false) => (p.photoOnly ? photo(p.photos[0], small) : `/projects/${p.id}.webp`);

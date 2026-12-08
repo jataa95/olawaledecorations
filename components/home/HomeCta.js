@@ -1,4 +1,4 @@
-import LoopVideo from "../LoopVideo";
+import Image from "next/image";
 import { site } from "@/data/site";
 
 const message = encodeURIComponent(`Hello ${site.shortName}, I'd like to book a site visit for my space.`);
@@ -8,13 +8,13 @@ const steps = [
   { n: "03", t: "Get a clear quote", d: "A written quote and schedule before any work starts." },
 ];
 
-// Closing call to action over a looping project clip, with the three steps
+// Closing call to action over a finished living room, with the three steps
 // that follow the first message.
 export default function HomeCta() {
   return (
     <section data-color className="relative overflow-hidden bg-coal text-white">
       <div className="absolute inset-0">
-        <LoopVideo id="od-42" />
+        <Image src="/photos/duplex-living.webp" alt="" fill sizes="100vw" className="object-cover" />
       </div>
       <div className="absolute inset-0 bg-black/65" />
       <div className="wrap relative flex min-h-[92svh] flex-col justify-between gap-16 py-24 sm:py-28">

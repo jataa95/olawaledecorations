@@ -68,7 +68,7 @@ body {
 
 /* Photos and preview clips sit in greyscale and take their colour back on
    hover. Only on devices that can hover; touch screens keep full colour.
-   Anything inside [data-color] (hero, showreel, lightbox) is left alone. */
+   Anything inside [data-color] (hero, photo reel, lightbox) is left alone. */
 @media (hover: hover) {
   main :is(img, video):not([data-color] *, [data-color]) {
     filter: grayscale(1);
@@ -108,3 +108,6 @@ html[data-loading] .site-header { opacity: 0; transform: translateY(-100%); }
   .rv { opacity: 1; transform: none; transition: none; }
   .marquee, .fade-in, .scroll-cue { animation: none; }
 }
+
+/* Progress line under the active chapter of the photo reel. */
+@keyframes reel-fill { from { width: 0%; } to { width: 100%; } }

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import LoopVideo from "@/components/LoopVideo";
 import Image from "next/image";
 import ProjectCard from "@/components/ProjectCard";
 import PhotoGrid from "@/components/PhotoGrid";
@@ -37,7 +36,7 @@ export default async function ProjectPage({ params }) {
     ["Scope", p.tags.slice(0, 2).join(", ")],
     ["Service", service?.category],
     ["Built by", "Our own crew"],
-    ["Media", p.photoOnly ? "Photographed on site" : "Filmed on site"],
+    ["Media", "Taken on site"],
   ];
 
   return (
@@ -49,28 +48,11 @@ export default async function ProjectPage({ params }) {
             <p className="fade-in max-w-[19rem] text-[16px] font-medium text-sand lg:pt-3" style={{ animationDelay: ".15s" }}>{p.tags.join(" · ")}</p>
           </div>
 
-          {/* The full clip, framed over a blurred copy of itself; photo projects
-              show their lead photo the same way. */}
-          {p.photoOnly ? (
-            <div data-color className="fade-in relative mt-10 h-[min(78svh,760px)] overflow-hidden bg-coal" style={{ animationDelay: ".2s" }}>
-              <Image src={photo(p.photos[0], true)} alt="" fill sizes="100vw" className="scale-110 object-cover opacity-50 blur-2xl" />
-              <Image src={photo(p.photos[0])} alt={`${p.title}, photo 1`} fill preload sizes="100vw" className="object-contain" />
-            </div>
-          ) : (
+          {/* The lead picture, framed on a dark panel: the project's first photo,
+              or a still from its site footage. */}
           <div data-color className="fade-in relative mt-10 h-[min(78svh,760px)] overflow-hidden bg-coal" style={{ animationDelay: ".2s" }}>
-            <div className="absolute inset-0 scale-110 opacity-50 blur-2xl"><LoopVideo id={p.id} eager /></div>
-            <video
-              className="relative mx-auto h-full w-auto max-w-full bg-black"
-              src={`/projects/${p.id}.mp4`}
-              poster={`/projects/${p.id}.webp`}
-              controls
-              muted
-              playsInline
-              preload="metadata"
-              aria-label={`${p.title}, site footage`}
-            />
+            <Image src={p.photoOnly ? photo(p.photos[0]) : `/projects/${p.id}.webp`} alt={p.title} fill preload sizes="100vw" className="object-contain" />
           </div>
-          )}
 
           <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
             {specs.map(([k, v]) => (

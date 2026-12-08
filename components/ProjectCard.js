@@ -5,7 +5,7 @@ import { categoryLabel, projectCover } from "@/data/site";
 
 // Project tile. "plain": media with a caption line under it (home page).
 // "boxed": media sitting on a beige caption box (work index, related).
-// Cards show a still: the first photo, or the clip's poster frame.
+// Cards show a picture: the first photo, or the project still.
 export default function ProjectCard({ p, variant = "boxed", className = "", mediaClass = "h-[clamp(280px,30vw,440px)]" }) {
   return (
     <Link href={`/work/${p.slug}`} className={`group block ${className}`}>

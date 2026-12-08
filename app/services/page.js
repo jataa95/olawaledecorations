@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import LoopVideo from "@/components/LoopVideo";
 import ProcessPanels from "@/components/ProcessPanels";
 import Faq from "@/components/Faq";
 import { Button, Eyebrow, SectionHead } from "@/components/ui";
@@ -51,7 +51,7 @@ export default function ServicesPage() {
                   <span className="text-right text-[18px] font-bold">{s.category}</span>
                 </div>
                 <div className="relative aspect-[4/5] overflow-hidden bg-coal">
-                  <div className="h-full w-full transition-transform duration-[1.2s] group-hover:scale-[1.04]"><LoopVideo id={s.video} /></div>
+                  <div className="relative h-full w-full transition-transform duration-[1.2s] group-hover:scale-[1.04]"><Image src={s.image.replace("/photos/", "/photos/sm/")} alt={s.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" /></div>
                 </div>
               </Link>
             ))}

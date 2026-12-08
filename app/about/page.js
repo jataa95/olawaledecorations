@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Asterisk, MoreHorizontal } from "lucide-react";
 import GrowMedia from "@/components/GrowMedia";
-import LoopVideo from "@/components/LoopVideo";
 import Faq from "@/components/Faq";
 import { Button, Eyebrow, SectionHead } from "@/components/ui";
 import { site, philosophy, process } from "@/data/site";
@@ -12,10 +11,10 @@ export const metadata = {
 };
 
 const crew = [
-  { id: "od-43", title: "Setting out", text: "Laser levels and chalk lines first" },
-  { id: "od-37", title: "Joinery", text: "Wardrobes fitted on site" },
-  { id: "od-31", title: "Ceilings", text: "Boards cut, lifted and lit" },
-  { id: "od-38", title: "Finishing", text: "Floors covered, walls sprayed" },
+  { img: "crew-ceiling", title: "The crew", text: "Our own team, in uniform, on every job" },
+  { img: "stone-ceiling-install", title: "Feature ceilings", text: "Shaped, fixed and lit on site" },
+  { img: "rooftop-in-progress", title: "Lighting", text: "Light lines set in before the finish" },
+  { img: "kitchen-wrapped", title: "Joinery", text: "Kitchens fitted, still in their wrap" },
 ];
 // Where the crew clips sit in the 4 x 2 grid on large screens; the rest are empty cells.
 const slots = [null, null, 0, 1, 2, null, null, 3];
@@ -131,7 +130,7 @@ export default function AboutPage() {
                 <li key={k} className={`border-b border-r border-white/10 p-2 ${c ? "" : "hidden lg:block"}`}>
                   {c && (
                     <div className="rv">
-                      <div className="relative aspect-[4/5] overflow-hidden bg-panel"><LoopVideo id={c.id} /></div>
+                      <div className="relative aspect-[4/5] overflow-hidden bg-panel"><Image src={`/photos/sm/${c.img}.webp`} alt={`${c.title}: ${c.text}`} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" /></div>
                       <p className="mt-3 text-[16px] font-medium">{c.title}</p>
                       <p className="text-[13px] text-sand">{c.text}</p>
                     </div>
