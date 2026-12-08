@@ -12,7 +12,7 @@ const pics = [
   { src: "/images/fluted-wall.webp", x: -1, y: 1, r: 10 },
   { src: "/images/kitchen-island.webp", x: 1, y: 1, r: -9 },
 ];
-const words = "We believe every room deserves a ceiling worth looking up at.".split(" ");
+const words = "Beautiful interiors are built in layers: light, texture and detail, finished by hand from ceiling to floor.".split(" ");
 const ease = (t) => 1 - Math.pow(1 - t, 3);
 const clamp = (v) => Math.min(1, Math.max(0, v));
 
@@ -37,7 +37,7 @@ export default function Belief() {
             <Image src={c.src} alt="" fill sizes="190px" className="object-cover" />
           </div>
         ))}
-        <h2 className="wrap relative z-10 max-w-[64rem] text-center text-[clamp(1.9rem,4.4vw,4rem)] font-bold uppercase leading-[1.25]" style={{ opacity: clamp((p - 0.15) / 0.12) }}>
+        <h2 className="wrap relative z-10 max-w-[64rem] text-center text-[clamp(1.7rem,3.8vw,3.5rem)] font-bold uppercase leading-[1.25]" style={{ opacity: clamp((p - 0.15) / 0.12) }}>
           {words.map((w, i) => (
             <span key={i} className="transition-colors duration-300" style={{ color: i / words.length < fill ? "var(--color-ink)" : "var(--color-ash)" }}>
               {w}{" "}

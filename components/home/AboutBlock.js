@@ -1,15 +1,33 @@
 import Image from "next/image";
 import { Button, Eyebrow } from "../ui";
-import { projects, services, process, works } from "@/data/site";
+import { site, works } from "@/data/site";
 
-// About intro, a running strip of photos and four honest counters.
+// Reasons to trust the company, all things a visitor can check for themselves.
+const proof = [
+  {
+    k: `RC ${site.rcNumber}`,
+    title: "A registered company",
+    text: "Incorporated with the Corporate Affairs Commission. You sign with a business that answers for its work.",
+  },
+  {
+    k: "Hotels to homes",
+    title: "Trusted with working spaces",
+    text: "A hotel reception and lounge, family duplexes, kitchens and stairwells, all finished by the same crew.",
+    img: "/images/hotel-desk.webp",
+  },
+  {
+    k: "100% real",
+    title: "Only our own work",
+    text: "Every photo and clip on this site was filmed on our sites. No stock images, no 3D renders.",
+  },
+  {
+    k: "One crew",
+    title: "Start to handover",
+    text: "The same team designs, builds and finishes. One quote, one schedule, one number to call.",
+  },
+];
+
 export default function AboutBlock() {
-  const stats = [
-    { n: services.length, sup: "services", text: "Under one roof." },
-    { n: projects.length, sup: "projects", text: "Filmed on site, shown here." },
-    { n: process.length, sup: "steps", text: "From first visit to handover." },
-    { n: 1, sup: "crew", text: "Ours, on every job." },
-  ];
   const strip = [...works, ...works];
   return (
     <section className="bg-paper pb-24 pt-10 sm:pb-32">
@@ -19,8 +37,9 @@ export default function AboutBlock() {
           <h2 className="rv display">About</h2>
           <div className="rv sm:pb-3"><Button href="/about">More about us</Button></div>
         </div>
-        <p className="rv mt-10 max-w-[52rem] text-[clamp(1.35rem,2.3vw,2rem)] font-medium leading-[1.3]">
-          Every room has a rhythm. We listen before we draw. From Abeokuta, our crew designs and builds ceilings, lighting, walls and facades that are made to be lived under, not just photographed.
+        <p className="rv mt-10 max-w-[56rem] text-[clamp(1.35rem,2.3vw,2rem)] font-medium leading-[1.3]">
+          {site.shortName} is a Lagos interior and exterior decoration company. We design and finish complete spaces, from layered POP ceilings and lighting to feature walls, kitchens, wardrobes and facades,{" "}
+          <span className="text-stone">planned together so every detail works as one and the room feels finished the day we hand it over.</span>
         </p>
       </div>
 
@@ -34,17 +53,35 @@ export default function AboutBlock() {
         </div>
       </div>
 
-      <ul className="wrap mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        {stats.map((s, i) => (
-          <li key={s.sup} className="rv flex aspect-[1.25] flex-col justify-between bg-beige p-5 sm:p-6" style={{ transitionDelay: `${i * 0.08}s` }}>
-            <p className="flex items-start gap-1 text-[clamp(3.2rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.03em]">
-              {s.n}
-              <sup className="mt-2 text-[12px] font-semibold tracking-normal">({s.sup})</sup>
-            </p>
-            <p className="font-label text-[15px] font-semibold text-stone">{s.text}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="wrap mt-20">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h3 className="rv max-w-[22ch] text-[clamp(1.8rem,3.2vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Why clients trust us with their spaces</h3>
+          <a href={site.socials.tiktok} target="_blank" rel="noreferrer" className="rv font-label text-[15px] font-semibold text-accent hover:text-accent-dark">
+            Watch our jobs on TikTok &rarr;
+          </a>
+        </div>
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          {proof.map((p, i) => (
+            <li
+              key={p.k}
+              className={`rv relative flex min-h-[300px] flex-col justify-between overflow-hidden p-6 ${p.img ? "bg-coal text-white" : "bg-beige"}`}
+              style={{ transitionDelay: `${i * 0.08}s` }}
+            >
+              {p.img && (
+                <>
+                  <Image src={p.img} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover opacity-45" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                </>
+              )}
+              <p className="relative text-[clamp(1.8rem,2.6vw,2.4rem)] font-semibold leading-none tracking-[-0.03em]">{p.k}</p>
+              <div className="relative">
+                <p className="text-[18px] font-semibold">{p.title}</p>
+                <p className={`mt-2 font-label text-[15px] leading-[1.45] ${p.img ? "text-white/80" : "text-stone"}`}>{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

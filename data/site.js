@@ -5,7 +5,7 @@ export const site = {
   shortName: "Olawale Decorations",
   tagline: "Interior & Exterior Designing",
   rcNumber: "2012982",
-  city: "Abeokuta, Ogun State",
+  city: "Lagos, Nigeria",
   address: null, // full street address from the business card
   hours: null, // e.g. "Mon–Sat 9:00–18:00"
   phone: "0706 809 8490",
@@ -375,8 +375,8 @@ export const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.
 
 export const faqs = [
   {
-    q: "Do you only work in Abeokuta?",
-    a: "Abeokuta and the rest of Ogun State is home, but we take projects across Nigeria. Tell us where the site is and we will talk it through.",
+    q: "Do you only work in Lagos?",
+    a: "Lagos is home, but we take projects across Nigeria. Tell us where the site is and we will talk it through.",
   },
   {
     q: "How does pricing work?",

@@ -13,11 +13,11 @@ const siteUrl = "https://olawaledecorations.vercel.app";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Olawale Decorations Ltd. | Interior & Exterior Design, Abeokuta",
+    default: "Olawale Decorations Ltd. | Interior & Exterior Design, Lagos",
     template: "%s | Olawale Decorations Ltd.",
   },
   description:
-    "POP ceilings, lighting design, feature walls, kitchens, wardrobes and exterior finishing, designed and built by Olawale Decorations Ltd. in Abeokuta, Ogun State.",
+    "POP ceilings, lighting design, feature walls, kitchens, wardrobes and exterior finishing, designed and built by Olawale Decorations Ltd. in Lagos, Nigeria.",
   openGraph: {
     title: "Olawale Decorations Ltd.",
     description: "Interior & exterior design and build: ceilings, lighting, walls, joinery and facades.",

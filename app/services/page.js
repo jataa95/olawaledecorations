@@ -8,7 +8,7 @@ import { process, projects, services, site } from "@/data/site";
 
 export const metadata = {
   title: "Services",
-  description: "POP ceilings, lighting design, feature walls, kitchens and wardrobes, full interior fit-outs and exterior finishing in Abeokuta and across Ogun State.",
+  description: "POP ceilings, lighting design, feature walls, kitchens and wardrobes, full interior fit-outs and exterior finishing in Lagos and across Nigeria.",
 };
 
 // Mosaic positions for the six cards on large screens (3 columns, 3 rows),

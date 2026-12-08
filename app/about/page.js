@@ -8,7 +8,7 @@ import { site, philosophy, process } from "@/data/site";
 
 export const metadata = {
   title: "About",
-  description: `Olawale Decorations Ltd. (RC ${site.rcNumber}) designs and builds ceilings, lighting, walls, joinery and facades from Abeokuta, Ogun State.`,
+  description: `Olawale Decorations Ltd. (RC ${site.rcNumber}) designs and builds ceilings, lighting, walls, joinery and facades from Lagos, Nigeria.`,
 };
 
 const crew = [
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h1 className="fade-in display max-w-[40rem]">Rooms built to be lived in</h1>
             <p className="fade-in max-w-[19rem] text-[16px] font-medium text-sand lg:pb-3" style={{ animationDelay: ".15s" }}>
-              From Abeokuta, we turn bare shells into finished homes, offices and shops, one ceiling at a time.
+              From Lagos, we turn bare shells into finished homes, offices and shops, one ceiling at a time.
             </p>
           </div>
         </div>

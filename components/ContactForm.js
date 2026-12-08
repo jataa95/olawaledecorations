@@ -57,7 +57,7 @@ export default function ContactForm() {
         <div className="grid gap-8 sm:grid-cols-2">
           <label className="block"><span className={label}>Name*</span><input name="name" required autoComplete="name" placeholder="Enter your name" className={line} /></label>
           <label className="block"><span className={label}>Phone / WhatsApp*</span><input name="phone" type="tel" required autoComplete="tel" placeholder="Enter your number" className={line} /></label>
-          <label className="block sm:col-span-2"><span className={label}>Location</span><input name="location" placeholder="e.g. Abeokuta, Ogun State" className={line} /></label>
+          <label className="block sm:col-span-2"><span className={label}>Location</span><input name="location" placeholder="e.g. Lekki, Lagos" className={line} /></label>
         </div>
 
         {tab === "quote" &&

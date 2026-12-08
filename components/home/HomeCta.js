@@ -1,32 +1,47 @@
-import Image from "next/image";
-import { Button } from "../ui";
+import LoopVideo from "../LoopVideo";
 import { site } from "@/data/site";
 
-const pics = ["/images/marble-hall-chandelier.webp", "/images/stair-chandelier.webp", "/images/hotel-desk.webp", "/images/facade-night.webp"];
+const message = encodeURIComponent(`Hello ${site.shortName}, I'd like to book a site visit for my space.`);
+const steps = [
+  { n: "01", t: "Send us your space", d: "Photos, a floor plan or a quick voice note on WhatsApp." },
+  { n: "02", t: "We visit and measure", d: "A free site visit to see the room, the light and the ceiling height." },
+  { n: "03", t: "Get a clear quote", d: "A written quote and schedule before any work starts." },
+];
 
-// Closing call to action on a dark band with a row of photos.
+// Closing call to action over a looping project clip, with the three steps
+// that follow the first message.
 export default function HomeCta() {
   return (
-    <section className="relative overflow-hidden bg-coal pt-24 text-white sm:pt-32">
-      <Image src="/showreel/showreel-bg.webp" alt="" fill sizes="100vw" className="object-cover opacity-25" />
-      <div className="wrap relative text-center">
-        <h2 className="rv mx-auto max-w-[60rem] text-[clamp(2.3rem,5.6vw,5rem)] font-bold uppercase leading-[1.05]">
-          <span className="bg-gradient-to-r from-sand to-ash bg-clip-text text-transparent">Your next room starts with </span>
-          <span className="text-accent">the ceiling.</span>
-        </h2>
-        <p className="rv mx-auto mt-6 max-w-md font-label text-[18px] text-paper/90">
-          Tell us about your space. We visit, measure and send a clear quote before any work starts.
-        </p>
-        <div className="rv mt-8">
-          <Button href={`https://wa.me/${site.whatsapp}`} external>Start a conversation</Button>
-        </div>
+    <section className="relative overflow-hidden bg-coal text-white">
+      <div className="absolute inset-0">
+        <LoopVideo id="od-42" />
       </div>
-      <div className="relative mx-auto mt-16 grid max-w-[1440px] grid-cols-2 items-end gap-3 px-3 sm:grid-cols-4 sm:gap-4">
-        {pics.map((src, i) => (
-          <div key={src} className={`rv relative overflow-hidden ${i % 2 ? "aspect-[4/5]" : "aspect-[3/4]"} ${i > 1 ? "hidden sm:block" : ""}`} style={{ transitionDelay: `${i * 0.08}s` }}>
-            <Image src={src} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
+      <div className="absolute inset-0 bg-black/65" />
+      <div className="wrap relative flex min-h-[92svh] flex-col justify-between gap-16 py-24 sm:py-28">
+        <div>
+          <p className="rv eyebrow !text-white/75">(Start your project)</p>
+          <h2 className="rv mt-5 max-w-[15ch] text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+            Let&rsquo;s make your space <span className="text-accent">feel finished.</span>
+          </h2>
+          <div className="rv mt-10 flex flex-wrap gap-3">
+            <a href={`https://wa.me/${site.whatsapp}?text=${message}`} target="_blank" rel="noreferrer" className="btn !px-6 !py-4 !text-[15px]">
+              Book a free site visit
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href={site.phoneHref} className="inline-flex items-center border border-white/40 px-6 py-4 font-label text-[15px] font-semibold backdrop-blur-sm transition-colors hover:bg-white hover:text-ink">
+              Call {site.phone}
+            </a>
           </div>
-        ))}
+        </div>
+        <ol className="grid gap-px overflow-hidden border border-white/15 bg-white/15 sm:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.n} className="rv bg-black/40 p-6 backdrop-blur-md" style={{ transitionDelay: `${i * 0.08}s` }}>
+              <p className="font-label text-[12px] font-semibold text-accent">{s.n}</p>
+              <p className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">{s.t}</p>
+              <p className="mt-2 font-label text-[15px] leading-[1.45] text-white/70">{s.d}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

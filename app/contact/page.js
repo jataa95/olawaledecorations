@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 
 export const metadata = {
   title: "Contact",
-  description: "Book a free site visit or send a brief to Olawale Decorations Ltd., Abeokuta, Ogun State.",
+  description: "Book a free site visit or send a brief to Olawale Decorations Ltd., Lagos, Nigeria.",
 };
 
 export default function ContactPage() {

@@ -25,8 +25,11 @@ export default function Hero() {
       </video>
       {/* Light shade at the top only, so the header stays readable. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent" />
-      <a href="#intro" aria-label="Scroll down" className="absolute bottom-6 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border border-white/40 text-white/90 backdrop-blur-sm transition-colors hover:bg-white/15">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      <a href="#intro" aria-label="Scroll down" className="group absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-white">
+        <span className="font-label text-[11px] font-semibold uppercase tracking-[0.24em] text-white/85">Scroll</span>
+        <span className="relative block h-14 w-px overflow-hidden bg-white/25">
+          <span className="scroll-cue absolute left-0 top-0 block h-1/2 w-full bg-white" />
+        </span>
       </a>
     </section>
   );

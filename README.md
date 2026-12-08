@@ -1,6 +1,6 @@
 # Olawale Decorations Ltd.
 
-Website for Olawale Decorations Ltd. (Interior & Exterior Designing, Abeokuta). Built with Next.js 16 (App Router), Tailwind CSS 4 and Lenis smooth scrolling.
+Website for Olawale Decorations Ltd. (Interior & Exterior Designing, Lagos). Built with Next.js 16 (App Router), Tailwind CSS 4 and Lenis smooth scrolling.
 
 ```bash
 npm install

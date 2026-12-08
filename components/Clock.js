@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// Live local time in Abeokuta (West Africa Time).
+// Live local time in Lagos (West Africa Time).
 export default function Clock({ className = "" }) {
   const [t, setT] = useState("");
   useEffect(() => {
