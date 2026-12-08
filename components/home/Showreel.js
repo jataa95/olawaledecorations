@@ -63,7 +63,7 @@ export default function Showreel() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-coal py-24 text-white sm:py-32">
+    <section data-color className="relative overflow-hidden bg-coal py-24 text-white sm:py-32">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
         <div className="order-2 lg:order-1">
           <p className="eyebrow !text-sand">(Showreel)</p>

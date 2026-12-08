@@ -66,6 +66,19 @@ body {
 @keyframes fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .fade-in { animation: fade-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
+/* Photos and preview clips sit in greyscale and take their colour back on
+   hover. Only on devices that can hover; touch screens keep full colour.
+   Anything inside [data-color] (hero, showreel, lightbox) is left alone. */
+@media (hover: hover) {
+  main :is(img, video):not([data-color] *, [data-color]) {
+    filter: grayscale(1);
+    transition: filter 0.6s ease;
+  }
+  main :is(*:hover > img, *:hover > video, a:hover img, a:hover video, button:hover img, .group:hover img, .group:hover video):not([data-color] *, [data-color]) {
+    filter: none;
+  }
+}
+
 /* Hero scroll cue: a short light runs down a thin line. */
 @keyframes scroll-cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
 .scroll-cue { animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }

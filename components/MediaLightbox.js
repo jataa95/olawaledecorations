@@ -31,7 +31,7 @@ export default function MediaLightbox({ items, index, setIndex }) {
   const m = items[index];
 
   return (
-    <div className="fixed inset-0 z-[90] flex flex-col bg-black/95 text-white backdrop-blur" role="dialog" aria-modal="true" aria-label={m.title}>
+    <div data-color className="fixed inset-0 z-[90] flex flex-col bg-black/95 text-white backdrop-blur" role="dialog" aria-modal="true" aria-label={m.title}>
       <div className="flex items-center justify-between p-4 text-[12px] text-white/60 sm:p-6">
         <span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
         <button type="button" onClick={close} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white hover:text-ink">

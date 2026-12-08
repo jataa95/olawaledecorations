@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 // then in reverse, so the loop has no jump.
 export default function Hero() {
   return (
-    <section className="relative h-svh min-h-[560px] overflow-hidden bg-coal">
+    <section data-color className="relative h-svh min-h-[560px] overflow-hidden bg-coal">
       <h1 className="sr-only">{site.name}: POP ceilings, lighting, walls and facades in {site.city}</h1>
       <picture>
         <source media="(max-aspect-ratio: 4/5)" srcSet="/hero/hero-tall.webp" />

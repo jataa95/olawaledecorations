@@ -30,7 +30,7 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="fade-in relative mt-10 aspect-[16/9] overflow-hidden bg-beige sm:aspect-[16/6]" style={{ animationDelay: ".2s" }}>
-            <Image src="/images/hotel-entrance.webp" alt="Glass-fronted hotel entrance with chandeliers and a lit reception" fill preload sizes="100vw" className="object-cover object-[center_30%]" />
+            <Image src="/images/kitchen-splashback-wide.webp" alt="Crew member fitting a marble-look kitchen splashback under warm LED lines" fill preload sizes="100vw" className="object-cover object-[center_45%]" />
           </div>
 
           <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_2fr]">

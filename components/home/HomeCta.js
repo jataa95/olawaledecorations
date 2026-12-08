@@ -12,7 +12,7 @@ const steps = [
 // that follow the first message.
 export default function HomeCta() {
   return (
-    <section className="relative overflow-hidden bg-coal text-white">
+    <section data-color className="relative overflow-hidden bg-coal text-white">
       <div className="absolute inset-0">
         <LoopVideo id="od-42" />
       </div>

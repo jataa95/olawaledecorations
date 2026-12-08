@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }) {
           </div>
 
           {/* The full clip, framed over a blurred copy of itself */}
-          <div className="fade-in relative mt-10 h-[min(78svh,760px)] overflow-hidden bg-coal" style={{ animationDelay: ".2s" }}>
+          <div data-color className="fade-in relative mt-10 h-[min(78svh,760px)] overflow-hidden bg-coal" style={{ animationDelay: ".2s" }}>
             <div className="absolute inset-0 scale-110 opacity-50 blur-2xl"><LoopVideo id={p.id} eager /></div>
             <video
               className="relative mx-auto h-full w-auto max-w-full bg-black"
