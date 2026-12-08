@@ -30,7 +30,8 @@ export default function Hero() {
       </video>
       </div>
       <HeroIntro />
-      {/* Light shade at the top only, so the header stays readable. */}
+      {/* Light shades top and bottom keep the header and scroll cue readable. */}
+      <div className="hero-chrome pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/45 to-transparent" />
       <div className="hero-chrome pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent" />
       <a href="#intro" aria-label="Scroll down" className="hero-chrome group absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 text-white">
         <span className="font-label text-[11px] font-semibold uppercase tracking-[0.24em] text-white/85">Scroll</span>
