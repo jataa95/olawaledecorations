@@ -34,7 +34,7 @@ export default function Header() {
   const clear = home && !scrolled && !open;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${clear ? "border-white/15 bg-transparent text-white" : "border-line bg-paper/95 text-ink backdrop-blur"}`}>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500 ${clear ? "border-white/15 bg-transparent text-white" : "border-line bg-paper/95 text-ink backdrop-blur"}`}>
       <div className="wrap flex h-[68px] items-center justify-between">
         <Link href="/" aria-label={`${site.shortName}, home`}>
           <Logo mono={clear} />

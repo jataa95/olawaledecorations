@@ -30,7 +30,16 @@ export const viewport = { themeColor: "#f8f7f3" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${dm.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${dm.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Decide before first paint whether the home-page intro runs: first
+            visit this session, home page, and motion allowed. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname==="/"&&!sessionStorage.getItem("od-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.loading="1";history.scrollRestoration="manual";scrollTo(0,0)}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <SmoothScroll />
         <Header />

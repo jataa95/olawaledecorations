@@ -79,6 +79,19 @@ body {
   }
 }
 
+/* Home-page intro (see HeroIntro). While html[data-loading] is set the hero
+   video shows through a small window; removing it opens the window out. */
+.hero-media { transition: clip-path 1.4s cubic-bezier(0.76, 0, 0.24, 1); clip-path: inset(0 0 0 0); }
+.hero-intro { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+.hero-chrome { transition: opacity 0.8s ease 0.9s; }
+.site-header { transition-property: background-color, border-color, color, transform, opacity; }
+html[data-loading] { overflow: hidden; }
+html[data-loading] .hero-media { clip-path: inset(calc(50% - min(17vh, 130px)) calc(50% - min(12vh, 92px))); }
+html[data-loading] .hero-intro { opacity: 1; visibility: visible; transition: none; }
+html[data-loading] .hero-chrome { opacity: 0; transition: none; }
+html[data-loading] .site-header { opacity: 0; transform: translateY(-100%); }
+.site-header { transition-duration: 0.5s, 0.5s, 0.5s, 0.9s, 0.9s; transition-delay: 0s, 0s, 0s, 0.5s, 0.5s; }
+
 /* Hero scroll cue: a short light runs down a thin line. */
 @keyframes scroll-cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
 .scroll-cue { animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
