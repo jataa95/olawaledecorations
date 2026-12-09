@@ -2,12 +2,14 @@
 
 import { ArrowRight } from "lucide-react";
 import { site } from "@/data/site";
+import { trackLead } from "./ClickTracker";
 
 // One-line message box that opens WhatsApp with the text filled in.
 export default function FooterMessage() {
   const send = (e) => {
     e.preventDefault();
     const text = new FormData(e.currentTarget).get("m");
+    trackLead("whatsapp", "footer-message");
     window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hello Olawale Decorations, ${text}`)}`, "_blank", "noopener");
   };
   return (

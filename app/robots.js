@@ -1,6 +1,9 @@
+import { siteUrl } from "@/lib/url";
+
 export default function robots() {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://olawaledecorations.vercel.app/sitemap.xml",
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

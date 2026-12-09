@@ -5,11 +5,16 @@ import ProcessPanels from "@/components/ProcessPanels";
 import Faq from "@/components/Faq";
 import { Button, Eyebrow, SectionHead } from "@/components/ui";
 import { process, projects, services, site, waLink } from "@/data/site";
+import { pageMeta } from "@/lib/meta";
+import JsonLd from "@/components/JsonLd";
+import { servicesSchema } from "@/lib/schema";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Services",
   description: "POP ceilings, lighting design, feature walls, kitchens and wardrobes, full interior fit-outs and exterior finishing in Lagos and across Nigeria.",
-};
+  path: "/services",
+  image: "/og/services.jpg",
+});
 
 // Mosaic positions for the six cards on large screens (3 columns, 3 rows),
 // leaving three cells for text.
@@ -31,6 +36,7 @@ export default function ServicesPage() {
   ];
   return (
     <>
+      <JsonLd data={servicesSchema()} />
       <section className="pb-24 pt-32 sm:pb-32 sm:pt-40">
         <div className="wrap">
           <Eyebrow className="fade-in">Service</Eyebrow>

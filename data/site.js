@@ -304,7 +304,7 @@ const projectList = [
     id: "od-30",
     category: "living",
     type: "Residential",
-    title: "Living room with track lighting",
+    title: "Living room with linear lights and a curved sofa",
     text: "Black magnetic tracks and linear lights drawn across a clean white ceiling, over a curved white sofa set, warm curtains and a wall-mounted TV.",
     tags: ["Track lighting", "Linear lights", "Living room"],
   },

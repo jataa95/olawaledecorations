@@ -4,6 +4,9 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import ProjectCard from "@/components/ProjectCard";
 import PhotoGrid from "@/components/PhotoGrid";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/lib/meta";
+import { breadcrumbSchema, projectSchema } from "@/lib/schema";
 import { projects, services, categoryLabel, site, waLink, photo, projectCover } from "@/data/site";
 
 // Which service explains each kind of project.
@@ -17,7 +20,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.text, openGraph: { images: [projectCover(p)] } };
+  return pageMeta({ title: p.title, description: p.text, path: `/work/${p.slug}`, image: `/og/work/${p.slug}.jpg`, alt: p.title });
 }
 
 export default async function ProjectPage({ params }) {
@@ -39,8 +42,11 @@ export default async function ProjectPage({ params }) {
     ["Media", "Taken on site"],
   ];
 
+  const images = p.photos ? p.photos.map((n) => photo(n)) : [projectCover(p)];
+
   return (
     <>
+      <JsonLd data={[breadcrumbSchema([["Home", "/"], ["Work", "/work"], [p.title, `/work/${p.slug}`]]), projectSchema(p, images)]} />
       <section className="pt-32 sm:pt-40">
         <div className="wrap">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">

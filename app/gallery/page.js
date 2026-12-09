@@ -3,11 +3,14 @@ import { projects, works } from "@/data/site";
 
 const galleryCount = works.length + projects.reduce((n, p) => n + (p.photos?.length ?? 0), 0);
 import { Eyebrow } from "@/components/ui";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Gallery",
   description: "Photos of ceilings, lighting, feature walls, kitchens and facades by Olawale Decorations Ltd.",
-};
+  path: "/gallery",
+  image: "/og/gallery.jpg",
+});
 
 export default function GalleryPage() {
   return (

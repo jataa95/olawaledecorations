@@ -4,11 +4,14 @@ import ContactForm from "@/components/ContactForm";
 import Faq from "@/components/Faq";
 import { Eyebrow } from "@/components/ui";
 import { site } from "@/data/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Contact",
   description: "Book a free site visit or send a brief to Olawale Decorations Ltd., Lagos, Nigeria.",
-};
+  path: "/contact",
+  image: "/og/contact.jpg",
+});
 
 export default function ContactPage() {
   const info = [

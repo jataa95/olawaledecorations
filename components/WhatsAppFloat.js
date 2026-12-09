@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site, waLink } from "@/data/site";
+import { trackLead } from "./ClickTracker";
 
 // Floating WhatsApp button. On the home page it waits until the hero has
 // scrolled away; everywhere it steps aside while the footer is on screen.
@@ -30,6 +31,7 @@ export default function WhatsAppFloat() {
   const open = (e) => {
     e.preventDefault();
     const page = document.title.split("|")[0].trim();
+    trackLead("whatsapp", "float");
     window.open(waLink(`Hello ${site.shortName}, I'm on your website (${page}) and I'd like to talk about my space.`), "_blank", "noopener");
   };
 
@@ -40,6 +42,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
+      data-tracked
       tabIndex={show ? 0 : -1}
       className={`group fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-[#25d366] py-3 pl-3 pr-3 text-[#0b2e17] shadow-[0_12px_30px_-10px_rgba(0,0,0,.45)] transition-all duration-500 sm:bottom-7 sm:right-7 sm:pr-5 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}
     >

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/data/site";
+import { trackLead } from "./ClickTracker";
 
 // Two tabs: a short "say hello" message, or a fuller quote brief with choices.
 // Either way the message opens in WhatsApp, ready to send.
@@ -32,6 +33,7 @@ export default function ContactForm() {
       "",
       f.get("message"),
     ].filter((l) => typeof l === "string");
+    trackLead("whatsapp", "contact-form");
     window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(rows.join("\n"))}`, "_blank", "noopener");
     setSent(true);
   };

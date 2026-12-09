@@ -1,11 +1,14 @@
 import WorkBrowser from "@/components/WorkBrowser";
 import { Eyebrow } from "@/components/ui";
 import { projects } from "@/data/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Work",
   description: "Ceilings, lighting, feature walls, kitchens, facades and fit-outs for homes, restaurants, lounges, hotels and shops by Olawale Decorations Ltd.",
-};
+  path: "/work",
+  image: "/og/work.jpg",
+});
 
 export default function WorkPage() {
   return (

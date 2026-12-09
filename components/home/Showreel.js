@@ -13,7 +13,7 @@ const chapters = [
   { label: "Ceilings", title: "Stepped ceiling with gold light lines", img: "ceiling-gold-lines", href: "/services#ceilings" },
   { label: "Lighting", title: "Track lights over a living room", img: "track-light-living", href: "/services#lighting" },
   { label: "Walls", title: "Fluted TV wall with display shelves", img: "tv-wall-fluted", href: "/services#walls" },
-  { label: "Kitchens", title: "Kitchen with a lit plinth", img: "kitchen-plinth", href: "/services#joinery" },
+  { label: "Kitchens", title: "Kitchen with a lit plinth", img: "kitchen-plinth", href: "/services#kitchens" },
   { label: "Hospitality", title: "Lounge under lit arches", img: "arches-lounge", href: "/services#interiors" },
   { label: "Exteriors", title: "Duplex facade with light lines", img: "duplex-exterior-grey", href: "/services#exteriors" },
 ];

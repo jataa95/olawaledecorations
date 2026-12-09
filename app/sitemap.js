@@ -1,6 +1,5 @@
 import { projects } from "@/data/site";
-
-const siteUrl = "https://olawaledecorations.vercel.app";
+import { siteUrl } from "@/lib/url";
 
 export default function sitemap() {
   return [

@@ -11,10 +11,13 @@ import HomeCta from "@/components/home/HomeCta";
 import ProcessPanels from "@/components/ProcessPanels";
 import Faq from "@/components/Faq";
 import { SectionHead } from "@/components/ui";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqSchema()} />
       <Hero />
       <Belief />
       <AboutBlock />

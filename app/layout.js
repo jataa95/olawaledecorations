@@ -4,12 +4,20 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import OjdznCredit from "@/components/OjdznCredit";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import ClickTracker from "@/components/ClickTracker";
+import JsonLd from "@/components/JsonLd";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { siteUrl } from "@/lib/url";
+import { pageMeta } from "@/lib/meta";
+import { businessSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-archivo" });
 const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-dm" });
 
-const siteUrl = "https://olawaledecorations.vercel.app";
+const description =
+  "POP ceilings, lighting design, feature walls, kitchens, wardrobes and exterior finishing, designed and built by Olawale Decorations Ltd. in Lagos, Nigeria.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -17,16 +25,13 @@ export const metadata = {
     default: "Olawale Decorations Ltd. | Interior & Exterior Design, Lagos",
     template: "%s | Olawale Decorations Ltd.",
   },
-  description:
-    "POP ceilings, lighting design, feature walls, kitchens, wardrobes and exterior finishing, designed and built by Olawale Decorations Ltd. in Lagos, Nigeria.",
-  openGraph: {
-    title: "Olawale Decorations Ltd.",
-    description: "Interior & exterior design and build: ceilings, lighting, walls, joinery and facades.",
-    images: ["/photos/duplex-living.webp"],
-  },
+  applicationName: "Olawale Decorations",
+  keywords: ["POP ceiling Lagos", "interior decoration Lagos", "false ceiling", "lighting design", "feature wall", "kitchen cabinets Lagos", "wardrobes", "exterior finishing", "Olawale Decorations"],
+  ...pageMeta({ description, path: "/" }),
+  formatDetection: { telephone: true },
 };
 
-export const viewport = { themeColor: "#f8f7f3" };
+export const viewport = { themeColor: "#f8f7f3", colorScheme: "light" };
 
 export default function RootLayout({ children }) {
   return (
@@ -47,6 +52,10 @@ export default function RootLayout({ children }) {
         <Footer />
         <OjdznCredit from="olawaledecorations" />
         <WhatsAppFloat />
+        <JsonLd data={[businessSchema(), websiteSchema()]} />
+        <ClickTracker />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

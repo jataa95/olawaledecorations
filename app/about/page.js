@@ -4,11 +4,14 @@ import GrowMedia from "@/components/GrowMedia";
 import Faq from "@/components/Faq";
 import { Button, Eyebrow, SectionHead } from "@/components/ui";
 import { site, philosophy, process } from "@/data/site";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "About",
   description: `Olawale Decorations Ltd. (RC ${site.rcNumber}) designs and builds ceilings, lighting, walls, joinery and facades from Lagos, Nigeria.`,
-};
+  path: "/about",
+  image: "/og/about.jpg",
+});
 
 const crew = [
   { img: "crew-ceiling", title: "The crew", text: "Our own team, in uniform, on every job" },
